@@ -44,7 +44,12 @@ class PetFinder
         this.matches = matches ?? IsChat;
     }
 
-    bool chatVisible;
+    readonly PetOverlay overlay = new PetOverlay();
+    bool chatVisible,
+        tracking,
+        detected,
+        sawOverlay;
+    Rectangle scanArea;
     Point? desktopSpot;
     public string SavedSpot
     {
@@ -64,8 +69,12 @@ class PetFinder
     {
         get
         {
+            if (tracking)
+                return detected ? "Tracking ChatGPT pet" : "Looking for ChatGPT pet";
             if (current != IntPtr.Zero)
                 return "Floating pet detected";
+            if (sawOverlay && pinned == IntPtr.Zero)
+                return "Waiting for ChatGPT pet";
             if (desktopSpot.HasValue)
                 return chatVisible ? "Saved pet spot" : "Waiting for ChatGPT";
             return pinned != IntPtr.Zero ? "Window spot" : "No pet found. Mark a spot";
@@ -80,6 +89,7 @@ class PetFinder
     public void MarkDesktop(Point point)
     {
         Forget();
+        sawOverlay = false;
         desktopSpot = point;
         nextScan = 0;
     }
@@ -91,6 +101,7 @@ class PetFinder
     {
         desktopSpot = null;
         pinned = IntPtr.Zero;
+        Refresh();
     }
 
     public bool Mark(Point point)
@@ -117,7 +128,7 @@ class PetFinder
 
     Rectangle Marked(Rectangle area)
     {
-        if (chatVisible && desktopSpot.HasValue && area.Contains(desktopSpot.Value))
+        if (!sawOverlay && chatVisible && desktopSpot.HasValue && area.Contains(desktopSpot.Value))
         {
             Point spot = desktopSpot.Value;
             return new Rectangle(spot.X - 60, spot.Y - 60, 120, 120);
@@ -195,23 +206,38 @@ class PetFinder
 
     public Rectangle Find(double time, Rectangle area)
     {
-        if (current != IntPtr.Zero)
+        if (time >= nextScan || area != scanArea)
         {
-            Rectangle box = VisibleBounds(current);
-            if (
-                time < nextScan
-                && Compact(box, GetWindowLong(current, -20))
-                && area.IntersectsWith(box)
-            )
-                return box;
-            current = IntPtr.Zero;
-            nextScan = 0;
+            scanArea = area;
+            nextScan = time + .75;
+            Scan(area);
         }
-        if (time < nextScan)
+        if (current == IntPtr.Zero)
             return Marked(area);
-        nextScan = time + .75;
-        chatVisible = false;
-        Rectangle found = Rectangle.Empty;
+        Rectangle box = VisibleBounds(current);
+        int style = GetWindowLong(current, -20);
+        if (
+            !area.IntersectsWith(box)
+            || !(tracking ? PetOverlay.Matches(box, style) : Compact(box, style))
+        )
+        {
+            current = IntPtr.Zero;
+            tracking = false;
+            Refresh();
+            return Rectangle.Empty;
+        }
+        if (!tracking)
+            return box;
+        Rectangle pet = overlay.Locate(current, box, time);
+        detected =
+            !pet.IsEmpty && area.Contains(pet.Left + pet.Width / 2, pet.Top + pet.Height / 2);
+        return detected ? pet : Rectangle.Empty;
+    }
+
+    void Scan(Rectangle area)
+    {
+        chatVisible = tracking = false;
+        current = IntPtr.Zero;
         EnumWindows(
             delegate(IntPtr h, IntPtr state)
             {
@@ -219,22 +245,25 @@ class PetFinder
                 if ((style & 8) == 0 && !desktopSpot.HasValue)
                     return true;
                 Rectangle box = VisibleBounds(h);
-                if (box.IsEmpty || (!desktopSpot.HasValue && !Compact(box, style)))
+                bool compact = Compact(box, style);
+                bool layered = !compact && PetOverlay.Matches(box, style);
+                if (box.IsEmpty || (!desktopSpot.HasValue && !compact && !layered))
                     return true;
                 int id;
                 GetWindowThreadProcessId(h, out id);
                 if (!matches(id))
                     return true;
                 chatVisible = true;
-                if (!Compact(box, style) || !area.IntersectsWith(box))
+                if (layered)
+                    sawOverlay = true;
+                if ((!compact && !layered) || !area.IntersectsWith(box))
                     return true;
                 current = h;
-                found = box;
+                tracking = layered;
                 return false;
             },
             IntPtr.Zero
         );
-        return found.IsEmpty ? Marked(area) : found;
     }
 }
 

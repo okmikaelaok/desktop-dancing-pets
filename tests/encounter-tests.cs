@@ -54,10 +54,32 @@ static class EncounterTests
             mock.Hide();
             Check(finder.Find(1.2, Screen.PrimaryScreen.WorkingArea).IsEmpty, "Ignore hidden pet");
         }
+        using (var frame = new Bitmap(1000, 800))
+        using (var canvas = Graphics.FromImage(frame))
+        {
+            Check(
+                PetOverlay.Matches(zone, 0x2800A8) && !PetOverlay.Matches(zone, 8),
+                "Overlay styles"
+            );
+            canvas.Clear(Color.Black);
+            Check(PetOverlay.Detect(frame).IsEmpty, "Invisible rival");
+            canvas.FillEllipse(Brushes.White, 760, 550, 160, 220);
+            Check(PetOverlay.Detect(frame).Contains(840, 660), "Find rival in overlay");
+            canvas.Clear(Color.Black);
+            canvas.FillEllipse(Brushes.Blue, 36, 40, 100, 120);
+            var moved = PetOverlay.Detect(frame);
+            Check(moved.Contains(86, 100) && !moved.Contains(840, 660), "Follow rival");
+            canvas.Clear(Color.White);
+            Check(PetOverlay.Detect(frame).IsEmpty, "Reject full panel");
+        }
         var actual = new PetFinder();
         var screen = Screen.PrimaryScreen.WorkingArea;
-        actual.MarkDesktop(new Point(screen.Right - 100, screen.Bottom - 75));
         var probe = actual.Find(0, screen);
+        for (int i = 1; probe.IsEmpty && actual.Status == "Looking for ChatGPT pet" && i <= 20; i++)
+        {
+            System.Threading.Thread.Sleep(25);
+            probe = actual.Find(i * .025, screen);
+        }
         if (!probe.IsEmpty)
         {
             var live = new Encounter();

@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.6.0</strong> · In development</p>
+  <p><strong>v0.7.0</strong> · In development</p>
   <p>A Windows companion that dances to your music.</p>
   <p><a href="#features">Features</a> · <a href="#gallery">Gallery</a> · <a href="#install">Install</a> · <a href="#build--test">Build & Test</a> · <a href="LICENSE">License</a></p>
 </div>
@@ -15,9 +15,9 @@
 - Hover over your pet or right-click the tray icon and choose **Dock position**. Pick a corner to pause travel, visits and encounters while keeping the dance animation. Choose **Free** or drag the pet away to undock. The app remembers the corner and monitor.
 - See the [concept and future ideas](docs/concept-idea.md) for a movie setup and possible next features.
 
-- Enable **Meet ChatGPT pets** to start a six-second dance or sunglasses pose on contact. This works mid-dance, too. Your buddy pauses beside the other pet, faces it, then continues on its way. Drop your buddy nearby to start another round. Only your desktop pet moves.
+- Enable **Meet ChatGPT pets** to follow a visible ChatGPT pet on the same monitor. Right-click your buddy to check for **Tracking ChatGPT pet**. Your buddy will start a six-second dance or sunglasses pose on contact. This works mid-dance, too. Your buddy pauses beside the other pet, faces it, then continues on its way. Drop your buddy nearby to start another round. Only your desktop pet moves.
 - Leave the pointer still for 15 seconds. Your buddy looks for a ChatGPT pet or visits your cursor on the same monitor. With both enabled, it alternates when both targets are available. Each visit gets a six-second dance or sunglasses pose, even in silence. Moving the pointer ends a cursor visit. Docking pauses visits.
-- Right-click Desktop Dancing Pets, select **Mark ChatGPT pet in 3 seconds**, then point at the pet. A desktop spot near the taskbar survives restarts. A spot inside the upper part of ChatGPT follows its window for that session. The right-click menu shows which target is available. Select **Forget marked spot** to clear it.
+- For versions of ChatGPT without a detectable overlay, right-click Desktop Dancing Pets, select **Mark ChatGPT pet in 3 seconds**, then point at the pet. A desktop spot near the taskbar survives restarts. A spot inside the upper part of ChatGPT follows its window for that session. The right-click menu shows which target is available. Select **Forget marked spot** to clear it.
 
 ## Gallery
 
@@ -43,7 +43,9 @@ The app reads peak levels from active Windows playback devices. It never uses th
 
 Automatic tempo estimates cover 60 to 190 BPM. The Windows playback meter can flatten loud passages or combine multiple apps. Irregular beats can also produce a half-time or double-time estimate. The meter measures overall loudness, so a kick can go undetected in a loud mix. Beat accents work even while the menu says **Finding the beat**.
 
-Detection uses the position and size of small, visible, always-on-top ChatGPT windows. Another floating panel can look like a pet. Pets inside a shared window need a marked spot. That spot may remain active while ChatGPT is visible even if the pet moves or hides. Mark it again after moving the pet.
+With visits enabled and your buddy free, the app checks small floating ChatGPT windows and periodically renders the large transparent ChatGPT overlay in memory to locate the pet. It discards each frame after measuring the visible shape. No images are saved or sent anywhere. Once the overlay is detected, automatic tracking takes priority over saved desktop spots for that session.
+
+An open popup or a change to the overlay can obscure the pet or look like one. On setups that only support manual marking, a saved spot can remain active while ChatGPT is visible. Use **Forget marked spot** to clear it.
 
 ## Build & Test
 
