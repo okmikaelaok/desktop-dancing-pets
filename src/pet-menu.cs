@@ -66,9 +66,13 @@ class PetMenu : Form
                 Text = AppIdentity.DisplayName,
                 Font = new Font(Font, FontStyle.Bold),
                 ForeColor = accent,
-                Bounds = new Rectangle(16, 12, 250, 26),
+                Bounds = new Rectangle(16, 12, 214, 26),
             }
         );
+        var info = Add("\u24D8", 236, 8, 30, 26);
+        info.Name = "Info";
+        info.AccessibleName = "About " + AppIdentity.DisplayName;
+        info.Font = new Font("Segoe UI Symbol", 12);
         Add("X", 272, 8, 30, 26).Click += delegate
         {
             Hide();
@@ -150,6 +154,84 @@ class PetMenu : Form
                 options[k].PerformClick();
             };
         }
+        var about = new Panel
+        {
+            Name = "About",
+            Bounds = new Rectangle(14, 42, 288, ClientSize.Height - 56),
+            Visible = false,
+        };
+        Controls.Add(about);
+        Action<bool> showAbout = delegate(bool show)
+        {
+            about.Visible = show;
+            foreach (Control control in Controls)
+                if (control != about && control.Top >= about.Top)
+                    control.Visible = !show;
+        };
+        about.Paint += delegate(object sender, PaintEventArgs e)
+        {
+            e.Graphics.TranslateTransform((about.Width - Art.W) / 2, -16);
+            new Art().Paint(e.Graphics, 2, new Rhythm(), false, false, 10, false);
+        };
+        about.Controls.Add(
+            new Label
+            {
+                Name = "Version",
+                Text = "Version " + Application.ProductVersion,
+                ForeColor = accent,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Bounds = new Rectangle(0, 148, 288, 28),
+            }
+        );
+        AddLink(about, "Created by okmikaelaok", 192, "https://github.com/okmikaelaok");
+        AddLink(
+            about,
+            "Project on GitHub",
+            240,
+            "https://github.com/okmikaelaok/desktop-dancing-pets"
+        );
+        AddLink(about, "GNU GPLv3 license", 288, "https://www.gnu.org/licenses/gpl-3.0.html");
+        var back = Add("Back to settings", 0, about.Height - 40, 288, 40);
+        back.Name = "Back";
+        about.Controls.Add(back);
+        Highlight(back, true);
+        info.Click += delegate
+        {
+            showAbout(!about.Visible);
+        };
+        back.Click += delegate
+        {
+            showAbout(false);
+        };
+        VisibleChanged += delegate
+        {
+            if (!Visible)
+                showAbout(false);
+        };
+    }
+
+    void AddLink(Panel panel, string title, int y, string url)
+    {
+        var link = Add(title + "  \u2197", 0, y, 288, 40);
+        panel.Controls.Add(link);
+        link.AccessibleDescription = url;
+        link.Click += delegate
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(
+                    new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }
+                );
+            }
+            catch (System.ComponentModel.Win32Exception)
+            {
+                MessageBox.Show(
+                    this,
+                    "Open this address in your browser\n" + url,
+                    AppIdentity.DisplayName
+                );
+            }
+        };
     }
 
     public void Sync(int kind, double scale, DockSpot position)

@@ -357,6 +357,26 @@ partial class Buddy
         {
             b.panel.DrawToBitmap(menu, b.panel.ClientRectangle);
             menu.Save("menu.png", ImageFormat.Png);
+            var info = (Button)b.panel.Controls["Info"];
+            var about = b.panel.Controls["About"];
+            info.PerformClick();
+            if (
+                !about.Visible
+                || about.Controls["Version"].Text
+                    != "Version " + typeof(Buddy).Assembly.GetName().Version.ToString(3)
+            )
+                throw new Exception("About version");
+            b.panel.DrawToBitmap(menu, b.panel.ClientRectangle);
+            menu.Save("about.png", ImageFormat.Png);
+            ((Button)about.Controls["Back"]).PerformClick();
+            if (about.Visible)
+                throw new Exception("Back to settings");
+            info.PerformClick();
+            b.panel.Hide();
+            b.ShowSettings();
+            if (about.Visible)
+                throw new Exception("Reopen settings");
+            b.Hover(center, 19);
         }
         foreach (Control c in b.panel.Controls)
             if (c.Text == "Biscuit" || c.Text == "Small")

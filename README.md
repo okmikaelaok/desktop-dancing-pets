@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy, a purple robot wearing headphones">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.11.0</strong> · In Development</p>
+  <p><strong>v0.12.0</strong> · In Development</p>
   <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
   <p><a href="#installation-steps">Install</a> | <a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#build--test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
   <a href="docs/images/v0.11.0/pets.png"><img src="docs/images/v0.11.0/pets.png" width="900" alt="Rammy the robot, Cheddar the tabby, Mochi the bunny, Clover the frog, Sunny the duck and Biscuit the dog"></a>
@@ -20,9 +20,9 @@
 
 **Pet settings**
 
-Choose a pet, size and dock position. Try docking Sunny to see the duck bounce on both feet.
+Choose a pet, size and dock position. Select **ⓘ** beside **X** to see the app version and links to okmikaelaok on GitHub, the project repository and the GNU GPLv3 license.
 
-<a href="docs/images/v0.11.0/menu.png"><img src="docs/images/v0.11.0/menu.png" width="316" alt="Pet settings with six companions, three sizes, docking controls and five behavior switches"></a>
+<a href="docs/images/v0.12.0/menu.png"><img src="docs/images/v0.12.0/menu.png" width="316" alt="Pet settings with six companions, three sizes, docking controls and five behavior switches"></a>
 
 **Rammy** lights up his headphones and swings his antenna as he dances.
 
