@@ -4,8 +4,7 @@ using System.Drawing.Drawing2D;
 
 partial class Art
 {
-    static readonly Color Berry = Color.FromArgb(218, 48, 74),
-        Plum = Color.FromArgb(103, 58, 135),
+    static readonly Color Plum = Color.FromArgb(103, 58, 135),
         Lilac = Color.FromArgb(184, 146, 255),
         Teal = Color.FromArgb(24, 126, 124);
 
@@ -79,92 +78,5 @@ partial class Art
             }
             Oval(g, Gold, 0, -22, 2, 2);
         }
-    }
-
-    static void Chicken(Graphics g, double phase, bool happy, bool open)
-    {
-        Comb(g, phase);
-        using (var shape = new GraphicsPath())
-        {
-            shape.AddBezier(0, -34, 29, -34, 44, -4, 45, 19);
-            shape.AddBezier(45, 19, 46, 46, 26, 54, 0, 54);
-            shape.AddBezier(0, 54, -26, 54, -46, 46, -45, 19);
-            shape.AddBezier(-45, 19, -44, -4, -29, -34, 0, -34);
-            shape.CloseFigure();
-            using (var edge = new Pen(Ink, 5))
-                g.DrawPath(edge, shape);
-            using (var light = new PathGradientBrush(shape))
-            {
-                light.CenterPoint = new PointF(-10, -6);
-                light.InterpolationColors = new ColorBlend
-                {
-                    Colors = new[] { Shade[4], Fur[4], Color.FromArgb(255, 244, 138) },
-                    Positions = new[] { 0f, .35f, 1f },
-                };
-                g.FillPath(light, shape);
-            }
-        }
-        using (var eyes = new Pen(Color.FromArgb(71, 35, 42), 3))
-        {
-            eyes.StartCap = eyes.EndCap = LineCap.Round;
-            for (int side = -1; side <= 1; side += 2)
-            {
-                int x = side * 17;
-                if (happy)
-                    Icon(g, Heart, x - 7, -11, Pink);
-                else
-                    g.DrawArc(eyes, x - 6, -11, 12, 16, 180, 180);
-                Oval(g, Pink, side * 26, 5, 5, 3);
-            }
-        }
-        Oval(g, Color.FromArgb(72, 171, 83, 22), 0, 11, 9, 6);
-        Oval(g, Berry, 0, 6, 10, open ? 9 : 7);
-        Dome(g, 0, open ? 11 : 9, 9, 4, Color.Orange, Amber);
-        Dome(g, 0, 3, 10, 5, Color.Orange, Amber);
-        Pixel(g, Cream, -5, 1, 5, 2);
-    }
-
-    static void Comb(Graphics g, double phase)
-    {
-        var pose = g.Save();
-        g.TranslateTransform(0, -29);
-        g.RotateTransform((float)(Math.Sin(phase) * 9));
-        for (int p = 2; p >= 0; p -= 2)
-        for (int i = -1; i <= 1; i++)
-        {
-            int y = i == 0 ? -11 : -6;
-            if (p > 0)
-                Oval(g, Ink, i * 9, y, 9, 12);
-            else
-                Dome(g, i * 9, y, 7, 10, Coral, Berry);
-        }
-        Oval(g, Cream, -2, -17, 2, 2);
-        g.Restore(pose);
-    }
-
-    static void Talons(Graphics g, int side, int x, int y)
-    {
-        Pixel(g, Amber, x - 2, y - 6, 5, 10);
-        for (int border = 2; border >= 0; border -= 2)
-        for (int toe = -1; toe <= 1; toe++)
-        {
-            Oval(
-                g,
-                border > 0 ? Ink
-                    : toe == 0 ? Gold
-                    : Amber,
-                x + side * (3 + toe * 5),
-                y + (toe == 0 ? 6 : 4),
-                4 + border,
-                3 + border
-            );
-        }
-    }
-
-    static void Wing(Graphics g, int side)
-    {
-        g.ScaleTransform(side, 1);
-        Oval(g, Ink, 5, 9, 10, 16);
-        Dome(g, 5, 9, 8, 14, Fur[4], Shade[4]);
     }
 }

@@ -64,7 +64,7 @@ partial class Art
         Color.FromArgb(255, 181, 99),
         Color.FromArgb(255, 229, 243),
         Color.FromArgb(139, 230, 161),
-        Color.FromArgb(255, 227, 71),
+        Color.FromArgb(255, 232, 85),
     };
     static readonly Color[] Shade =
     {
@@ -72,7 +72,7 @@ partial class Art
         Color.FromArgb(219, 109, 66),
         Color.FromArgb(215, 151, 194),
         Color.FromArgb(52, 148, 127),
-        Color.FromArgb(229, 151, 34),
+        Color.FromArgb(239, 167, 47),
     };
     static Color Cream = Color.FromArgb(255, 249, 224);
 
@@ -188,7 +188,9 @@ partial class Art
         g.TranslateTransform(82, 154);
         if (drifting)
             g.RotateTransform((float)tilt);
-        if (Kind == Cat || Kind == Dog)
+        if (Kind == Duck)
+            Waddle(g, t, phase, walk, left, happy, held, dance, drifting, hop);
+        else if (Kind == Cat || Kind == Dog)
             DrawLoaf(g, t, phase, walk, left, happy, held, dance, hop);
         else
         {
@@ -206,9 +208,7 @@ partial class Art
                 );
                 int footY = (int)(-9 - hop - Math.Max(0, step) * 6 - (dance ? bounce * .5 : 0));
                 int footX = 10 * side + (int)(step * 4);
-                if (Kind == 4)
-                    Talons(g, side, footX + side * 5, footY + (dance ? (int)(hop * .5) : 0));
-                else if (Kind != 0)
+                if (Kind != 0)
                     Puff(g, footX, footY, 9, 6, Kind == 3 ? Fur[Kind] : Cream);
                 else
                     Boot(g, side, step, hop, bounce, dance);
@@ -216,7 +216,7 @@ partial class Art
             g.TranslateTransform((float)(sway * .5), (float)-bounce);
             if (Kind == 0)
                 Battery(g, dance && Math.Abs(swing) > .6);
-            else if (Kind != 4)
+            else
                 Body(g);
             var torso = g.Save();
             g.TranslateTransform(
@@ -236,30 +236,18 @@ partial class Art
                     sway * 1.35 + (Duet ? (left ? -7 : 7) : 0) + (happy ? 7 * Math.Sin(10 * t) : 0)
                 )
             );
-            if (Kind == 4)
-                Chicken(g, phase, happy, held || dance && swing > .5);
-            else if (Kind != 0)
+            if (Kind != 0)
                 Animal(g, t, phase, happy, dance, held);
             else
                 Helmet(g, t, phase, happy, dance, held, left, walk, swing * swing);
             if (Mog && !happy && !held)
-            {
-                int eye =
-                    Kind == 3 ? -10
-                    : Kind == 4 ? -6
-                    : 5;
-                Sunglasses(g, eye, left);
-            }
-            if (Kind != 4)
-                g.Restore(torso);
+                Sunglasses(g, Kind == 3 ? -10 : 5, left);
+            g.Restore(torso);
             for (int i = 0; i < 2; i++)
             {
                 int side = i * 2 - 1;
                 var saved = g.Save();
-                if (Kind == 4)
-                    g.TranslateTransform(38 * side, 13);
-                else
-                    g.TranslateTransform(17 * side, -29);
+                g.TranslateTransform(17 * side, -29);
                 g.RotateTransform(
                     (float)(
                         -side
@@ -274,16 +262,12 @@ partial class Art
                         )
                     )
                 );
-                if (Kind == 4)
-                    Wing(g, side);
-                else if (Kind != 0)
+                if (Kind != 0)
                     Puff(g, side * 4, 5, 6, 9, Fur[Kind]);
                 else
                     Glove(g, side);
                 g.Restore(saved);
             }
-            if (Kind == 4)
-                g.Restore(torso);
         }
         g.ResetTransform();
         if (happy || dance)
@@ -296,11 +280,12 @@ partial class Art
                         : i == 1 ? 128
                         : 100
                     ) + (int)(6 * Math.Sin(q * 6));
-                if ((Kind == 4 || Kind == Dog || Kind == Cat) && i < 2)
+                if ((Kind == Duck || Kind == Dog || Kind == Cat) && i < 2)
                     x = i == 0 ? 8 : 141;
                 int y =
                     (
                         i == 2 ? 44
+                        : Kind == Duck ? 52
                         : Kind == Dog || Kind == Cat ? 61
                         : 78
                     ) - (int)(q * 41);

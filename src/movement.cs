@@ -203,8 +203,7 @@ partial class Buddy
             double lift = Math.Abs(Math.Sin(rhythm.Phase));
             speed = 104 * (.3 + 1.15 * lift);
         }
-        else
-            walking = true;
+        walking = !rhythm.Dancing || art.Kind == Art.Duck;
         x += (left ? -1 : 1) * dt * speed * scale;
         double margin = 50 * scale;
         if (x <= area.Left + margin || x >= area.Right - margin)

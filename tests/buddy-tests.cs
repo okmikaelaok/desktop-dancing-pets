@@ -259,7 +259,7 @@ partial class Buddy
         using (var canvas = Graphics.FromImage(poses))
         {
             canvas.Clear(Color.FromArgb(30, 31, 51));
-            b.art.Kind = 4;
+            b.art.Kind = Art.Duck;
             for (int i = 0; i < 4; i++)
             {
                 var dance = new Rhythm { Dancing = i > 0, Phase = i * Math.PI / 2 };
@@ -277,6 +277,34 @@ partial class Buddy
                 canvas.DrawImageUnscaled(b.frame, i * Art.W, 0);
             }
             poses.Save("sunny.png", ImageFormat.Png);
+            using (var f = Graphics.FromImage(b.frame))
+                for (int i = 0; i < 96; i++)
+                {
+                    double phase = i * Math.PI / 16;
+                    var dance = new Rhythm { Dancing = i < 64, Phase = phase };
+                    f.Clear(Color.Transparent);
+                    b.art.Paint(f, phase / 9, dance, i >= 32, i >= 64, 10, false);
+                    if (i % 16 == 8)
+                    {
+                        bool leftDown = b.frame.GetPixel(63, 152).A == 255;
+                        bool rightDown = b.frame.GetPixel(101, 152).A == 255;
+                        if (i < 32)
+                        {
+                            if (
+                                leftDown
+                                || rightDown
+                                || b.frame.GetPixel(63, 136).A != 255
+                                || b.frame.GetPixel(101, 136).A != 255
+                            )
+                                throw new Exception("Sunny bounce");
+                        }
+                        else if (leftDown != (i % 32 == 24) || rightDown != (i % 32 == 8))
+                            throw new Exception("Sunny waddle");
+                    }
+                    for (int y = 0; y < Art.H; y++)
+                        if (b.frame.GetPixel(0, y).A != 0 || b.frame.GetPixel(Art.W - 1, y).A != 0)
+                            throw new Exception("Sunny wing clipped");
+                }
         }
         foreach (int kind in new[] { Art.Dog, Art.Cat })
             using (var poses = new Bitmap(Art.W * 5, Art.H))
