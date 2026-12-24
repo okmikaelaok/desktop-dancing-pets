@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.10.0</strong> · In development</p>
+  <p><strong>v0.10.1</strong> · In development</p>
   <p>A Windows companion that dances to your music.</p>
   <p><a href="#features">Features</a> · <a href="#gallery">Gallery</a> · <a href="#install">Install</a> · <a href="#build--test">Build & Test</a> · <a href="LICENSE">License</a></p>
 </div>
@@ -39,8 +39,8 @@ Run `./scripts/build.ps1` from the project root in PowerShell, then open `bin/de
 Move your pointer onto the pet and hover for 0.4 seconds to open settings. The menu stays closed when the pet approaches the pointer. Choose Rammy the robot, Cheddar the golden tabby, Mochi the bunny, Clover the frog, Sunny the chicken or Biscuit the dog. Choices are saved in %LOCALAPPDATA%\desktop-dancing-pets\preferences.txt. Pets without a saved position start above the taskbar on the monitor containing your pointer.
 
 - Click to get heart eyes and a hop. Drag to move your pet between monitors. With **Walk along the taskbar** on, the pet waits half a second after release, sways gently down and slows before landing. Turn walking off to save the drop position and return there after visits.
-- Right-click the robot or its notification area icon to change size, turn off visits or walking, toggle audio response, try continuous dancing, or quit. Move the pointer outside the menu and its submenus for 0.4 seconds to dismiss them.
-- Double-click the notification area icon to call the robot back. Calling a docked pet releases it from its corner.
+- Right-click your pet or its notification area icon to change size, turn off visits or walking, toggle audio response, try continuous dancing, or quit. Move the pointer outside the menu and its submenus for 0.4 seconds to dismiss them. Settings opened from the notification area stay open until you visit them or click elsewhere.
+- Double-click the notification area icon to call your pet back. Calling a docked pet releases it from its corner.
 
 The app reads peak levels from active Windows playback devices. It never uses the microphone or saves sound. The pet reacts on the next animation frame to playback or silence. Muted and zero-volume outputs are skipped when Windows exposes their volume controls. Even a notification can trigger dancing. Continuous dancing overrides audio and mute. Allow up to eight seconds for a newly connected device to appear.
 

@@ -39,6 +39,55 @@ partial class Buddy
             throw new Exception("Hover panel reopened on dismissal");
     }
 
+    void CheckTrayMenu()
+    {
+        var menu = ContextMenuStrip;
+        menu.Show(new Point(200, 200));
+        outsideMenuSince = -1;
+        var beside = new Point(menu.Bounds.Left + 20, menu.Bounds.Bottom);
+        CheckMenu(beside, 1, MouseButtons.None);
+        CheckMenu(beside, 1.5, MouseButtons.None);
+        if (!menu.Visible)
+            throw new Exception("Tray menu closed beside a resting pointer");
+        CheckMenu(beside, 2, MouseButtons.Left);
+        if (menu.Visible)
+            throw new Exception("Click beside the menu did not dismiss it");
+        menu.Show(new Point(200, 200));
+        var far = new Point(beside.X, beside.Y + 80);
+        CheckMenu(far, 3, MouseButtons.None);
+        CheckMenu(far, 3.5, MouseButtons.None);
+        if (menu.Visible)
+            throw new Exception("Tray menu stuck open");
+    }
+
+    void CheckSettingsFromTray()
+    {
+        var away = new Point(-9999, -9999);
+        returning = false;
+        ShowSettings();
+        double opened = Now;
+        Hover(away, opened + 5);
+        if (!panel.Visible)
+            throw new Exception("Settings closed before the pointer arrived");
+        var inside = new Point(panel.Left + 20, panel.Top + 20);
+        Hover(inside, opened + 6);
+        Hover(away, opened + 6.4);
+        if (!panel.Visible)
+            throw new Exception("Settings closed during pointer travel");
+        Hover(away, opened + 7);
+        if (panel.Visible)
+            throw new Exception("Settings stuck open after a visit");
+        Hover(away, opened + 7.5);
+        var over = new Point((int)x, (int)y - 60);
+        Hover(over, opened + 8);
+        Hover(over, opened + 8.5);
+        if (!panel.Visible)
+            throw new Exception("Hover did not open settings");
+        Hover(away, opened + 9.5);
+        if (panel.Visible)
+            throw new Exception("Brief hover left settings open");
+    }
+
     void CheckVisits()
     {
         var area = new Rectangle(0, 0, 1920, 1080);
@@ -299,6 +348,8 @@ partial class Buddy
             throw new Exception("Preferences");
         b.CheckMovement();
         b.CheckMenuDismissal();
+        b.CheckTrayMenu();
+        b.CheckSettingsFromTray();
         b.CheckPlacement();
         System.IO.File.Delete(System.IO.Path.Combine(b.folder, "preferences.txt"));
         System.IO.Directory.Delete(b.folder);
@@ -311,7 +362,7 @@ partial class Buddy
                 + b.audio.RawPeak
                 + " audible="
                 + b.audio.AudiblePeak
-                + " feather fall, free placement, chase hover, saved spots, menu dismissal, movement, docking, encounter, instant, preferences and hover checks passed"
+                + " feather fall, free placement, chase hover, saved spots, menu dismissal, tray settings, movement, docking, encounter, instant, preferences and hover checks passed"
         );
     }
 }

@@ -1,7 +1,7 @@
 using System;
-using System.Diagnostics;
 using System.Drawing;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows.Forms;
 
 class PetFinder
@@ -154,29 +154,43 @@ class PetFinder
     IntPtr current;
     double nextScan;
 
-    static bool IsChat(int id)
+    [DllImport("kernel32.dll")]
+    static extern IntPtr OpenProcess(int access, bool inherit, int id);
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    static extern bool QueryFullProcessImageName(
+        IntPtr process,
+        int flags,
+        StringBuilder path,
+        ref int length
+    );
+
+    [DllImport("kernel32.dll")]
+    static extern bool CloseHandle(IntPtr handle);
+
+    public static string ProcessName(int id)
     {
+        const int queryLimitedInformation = 0x1000;
+        IntPtr process = OpenProcess(queryLimitedInformation, false, id);
+        if (process == IntPtr.Zero)
+            return "";
         try
         {
-            using (var process = Process.GetProcessById(id))
-                return string.Equals(
-                    process.ProcessName,
-                    "ChatGPT",
-                    StringComparison.OrdinalIgnoreCase
-                );
+            var path = new StringBuilder(1024);
+            int length = path.Capacity;
+            return QueryFullProcessImageName(process, 0, path, ref length)
+                ? System.IO.Path.GetFileNameWithoutExtension(path.ToString())
+                : "";
         }
-        catch (ArgumentException)
+        finally
         {
-            return false;
+            CloseHandle(process);
         }
-        catch (InvalidOperationException)
-        {
-            return false;
-        }
-        catch (System.ComponentModel.Win32Exception)
-        {
-            return false;
-        }
+    }
+
+    static bool IsChat(int id)
+    {
+        return string.Equals(ProcessName(id), "ChatGPT", StringComparison.OrdinalIgnoreCase);
     }
 
     static Rectangle VisibleBounds(IntPtr h)
@@ -269,12 +283,15 @@ class PetFinder
 
 class Encounter
 {
+    const double MissedDetectionGrace = .5;
     double until,
-        cooldown;
+        cooldown,
+        lastSeen;
     bool approaching;
     public bool Performing { get; private set; }
     public bool Mog { get; private set; }
     public PointF Target { get; private set; }
+    public double FocusX { get; private set; }
     public bool Active
     {
         get { return approaching || Performing; }
@@ -309,6 +326,7 @@ class Encounter
                 Cancel();
             return;
         }
+        FocusX = cursor.X;
         double side = cursor.X > area.Left + area.Width / 2 ? -1 : 1;
         Target = new PointF(
             (float)(cursor.X + side * 65 * scale),
@@ -332,11 +350,14 @@ class Encounter
     {
         if (pet.IsEmpty)
         {
-            Cancel();
+            if (!Performing || now >= until || now - lastSeen >= MissedDetectionGrace)
+                Cancel();
             return;
         }
+        lastSeen = now;
         double cx = pet.Left + pet.Width * .5,
             cy = pet.Top + pet.Height * .5;
+        FocusX = cx;
         double radius = Math.Min(85, Math.Min(pet.Width, pet.Height) * .35);
         double spacing = radius + 48 * scale;
         bool standLeft = x < cx;

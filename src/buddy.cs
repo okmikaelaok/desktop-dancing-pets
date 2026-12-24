@@ -206,16 +206,18 @@ partial class Buddy : Form
             (int)Clamp(y - panel.Height * .7, area.Top, area.Bottom - panel.Height)
         );
         panel.Show(this);
-        leaveAt = Now + .65;
+        leaveAt = double.PositiveInfinity;
     }
 
     double outsideMenuSince = -1;
 
-    static bool ContainsPointer(ToolStripDropDown menu, Point mouse)
+    const int MenuReach = 24;
+
+    static bool ContainsPointer(ToolStripDropDown menu, Point mouse, int reach)
     {
         if (!menu.Visible)
             return false;
-        if (menu.Bounds.Contains(mouse))
+        if (Rectangle.Inflate(menu.Bounds, reach, reach).Contains(mouse))
             return true;
         foreach (ToolStripItem item in menu.Items)
         {
@@ -223,7 +225,7 @@ partial class Buddy : Form
             if (
                 parent != null
                 && parent.HasDropDownItems
-                && ContainsPointer(parent.DropDown, mouse)
+                && ContainsPointer(parent.DropDown, mouse, reach)
             )
                 return true;
         }
@@ -232,7 +234,8 @@ partial class Buddy : Form
 
     void CheckMenu(Point mouse, double t, MouseButtons pressed)
     {
-        if (ContainsPointer(ContextMenuStrip, mouse))
+        int reach = pressed == MouseButtons.None ? MenuReach : 0;
+        if (ContainsPointer(ContextMenuStrip, mouse, reach))
         {
             outsideMenuSince = -1;
             return;
@@ -269,7 +272,7 @@ partial class Buddy : Form
         {
             if (over || panel.Bounds.Contains(mouse))
                 leaveAt = t + .55;
-            if (t > leaveAt)
+            else if (t > leaveAt || Control.MouseButtons != MouseButtons.None)
                 panel.Hide();
         }
         else if (visited || returning || drifting || encounter.Active)
@@ -283,7 +286,10 @@ partial class Buddy : Form
             if (hoverAt < 0 && moved)
                 hoverAt = t;
             if (hoverAt >= 0 && t - hoverAt > .4)
+            {
                 ShowSettings();
+                leaveAt = t + .55;
+            }
         }
         return panel.Visible || (over && hoverAt >= 0 && !dismissed);
     }
@@ -685,7 +691,7 @@ partial class Buddy : Form
                     encounter.Target.Y,
                     dt * scale * (encounter.Performing ? 400 : 260)
                 );
-                left = x > (visited ? mouse.X : pet.Left + pet.Width / 2);
+                left = x > encounter.FocusX;
             }
         }
         else if (!held && !hovering && !ContextMenuStrip.Visible && t > restUntil)

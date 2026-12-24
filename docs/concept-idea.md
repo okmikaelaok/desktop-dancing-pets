@@ -4,11 +4,11 @@
 
 A tiny companion for people who play music while they work. The same pet can dance across the taskbar during a favorite song and settle into a corner when the screen belongs to a movie, a call, or a deadline.
 
-![Pet choices and docking controls](images/v0.3.0/docking.png)
+![Pet choices and docking controls](images/v0.10.0/menu.png)
 
 ## Two ways to share the screen
 
-**Free.** With walking enabled, the pet steps along the taskbar. Its feet lift as it speeds up, then it slows as they land. Stronger playback gives it a longer stride. At the edge it pauses, turns, and dances back. Hovering pauses travel so the menu is easy to reach.
+**Free.** With walking enabled, the pet steps along the taskbar. Its feet lift as it speeds up, then it slows as they land. The pace stays steady at any volume. At the edge it pauses, turns, and dances back. Hovering pauses travel so the menu is easy to reach.
 
 **Docked.** Pick a corner on the current monitor. The pet keeps dancing in that spot. It stays put even when the pointer rests for 15 seconds or another pet passes by. The corner and monitor are saved. Drag the pet away or choose **Free** to resume normal behavior.
 

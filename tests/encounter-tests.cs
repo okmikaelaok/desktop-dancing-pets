@@ -12,8 +12,38 @@ static class EncounterTests
             throw new Exception(label);
     }
 
+    public static void CheckMissedFrame()
+    {
+        var zone = new Rectangle(0, 0, 1920, 1080);
+        var pet = new Rectangle(1400, 800, 160, 160);
+        var e = new Encounter();
+        e.Update(pet, zone, 1480, 930, 1, 1, false, false);
+        bool pose = e.Mog;
+        e.Update(Rectangle.Empty, zone, 1480, 930, 1, 1.1, false, false);
+        Check(e.Performing && e.FocusX == 1480, "Keep dancing through a missed frame");
+        e.Update(pet, zone, 1480, 930, 1, 1.2, false, false);
+        Check(e.Performing && e.Mog == pose, "Keep the same pose after a missed frame");
+        e.Update(pet, zone, 1480, 930, 1, 7.1, false, false);
+        Check(!e.Active, "Missed frame does not extend the routine");
+    }
+
+    public static void CheckLookups()
+    {
+        using (var own = Process.GetCurrentProcess())
+        {
+            Check(PetFinder.ProcessName(own.Id) == own.ProcessName, "Name of a running process");
+            Check(PetFinder.ProcessName(-1) == "", "Name of a missing process");
+            var watch = Stopwatch.StartNew();
+            for (int i = 0; i < 100; i++)
+                PetFinder.ProcessName(own.Id);
+            Check(watch.ElapsedMilliseconds < 200, "Process lookups fit inside a frame");
+        }
+    }
+
     public static void Run()
     {
+        CheckMissedFrame();
+        CheckLookups();
         var zone = new Rectangle(0, 0, 1920, 1080);
         var pet = new Rectangle(1400, 800, 160, 160);
         Check(!PetFinder.Compact(zone, 8) && !PetFinder.Compact(pet, 0), "Reject ordinary windows");
