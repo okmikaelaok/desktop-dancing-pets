@@ -121,11 +121,11 @@ static class EncounterTests
         rhythm.Update(.03, 0);
         art.Duet = true;
         art.Mog = true;
-        using (var sheet = new Bitmap(4 * Art.W, Art.H))
+        using (var sheet = new Bitmap(Art.Names.Length * Art.W, Art.H))
         using (var g = Graphics.FromImage(sheet))
         {
             g.Clear(Color.FromArgb(39, 40, 63));
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < Art.Names.Length; i++)
             {
                 art.Kind = i;
                 using (var f = new Bitmap(Art.W, Art.H))

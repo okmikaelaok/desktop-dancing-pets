@@ -46,8 +46,13 @@ partial class Art
         Plate(g, Violet, -15, -36, 30, 20, 3);
         Pixel(g, Orchid, -12, -30, 24, 4);
         Plate(g, Ink, -10, -30, 20, 18, 3);
-        Icon(g, Heart, -7, -27, bright ? Cream : Coral);
-        Pixel(g, bright ? Pink : Frost, -4, -27, 2, 2);
+        var bolt = bright ? Mint : Gold;
+        Pixel(g, bolt, -1, -28, 6, 3);
+        Pixel(g, bolt, -3, -25, 6, 3);
+        Pixel(g, bolt, -5, -22, 10, 3);
+        Pixel(g, bolt, -2, -19, 5, 3);
+        Pixel(g, bolt, -4, -16, 4, 2);
+        Pixel(g, Frost, 0, -28, 3, 2);
     }
 
     static void Glove(Graphics g, int side)
@@ -113,9 +118,20 @@ partial class Art
         Pixel(g, Frost, -24, -16, 6, 3);
         Plate(g, Ink, -27, -12, 54, 35, 7);
         Plate(g, Visor, -24, -9, 48, 29, 5);
+        using (
+            var glass = new System.Drawing.Drawing2D.LinearGradientBrush(
+                new Rectangle(-22, -9, 44, 29),
+                Indigo,
+                Ink,
+                68f
+            )
+        )
+            g.FillEllipse(glass, -23, -9, 46, 28);
         Pixel(g, Indigo, -18, -9, 15, 2);
         Pixel(g, Indigo, -21, -7, 4, 3);
         Pixel(g, Frost, -6, 25, 12, 2);
+        Pixel(g, Frost, -24, -14, 3, 3);
+        Pixel(g, Violet, 24, 17, 4, 5);
 
         for (int side = -1; side <= 1; side += 2)
         {

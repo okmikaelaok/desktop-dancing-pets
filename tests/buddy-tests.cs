@@ -168,11 +168,11 @@ partial class Buddy
             System.Threading.Thread.Sleep(20);
         }
         report += " peak " + max + " live dance=" + b.rhythm.Dancing;
-        using (var sheet = new Bitmap(Art.W * 4, Art.H))
+        using (var sheet = new Bitmap(Art.W * Art.Names.Length, Art.H))
         using (var g = Graphics.FromImage(sheet))
         {
             g.Clear(Color.FromArgb(39, 40, 63));
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < Art.Names.Length; i++)
             {
                 for (int j = 0; j < 90; j++)
                     b.rhythm.Update(1.0 / 30, i == 2 && j % 15 != 0 ? .42 : 0);
@@ -187,6 +187,47 @@ partial class Buddy
                 g.DrawImageUnscaled(b.frame, i * Art.W, 0);
             }
             sheet.Save("preview.png", ImageFormat.Png);
+        }
+        using (var lineup = new Bitmap(Art.W * Art.Names.Length, Art.H))
+        using (var canvas = Graphics.FromImage(lineup))
+        {
+            canvas.Clear(Color.FromArgb(30, 31, 51));
+            for (int i = 0; i < Art.Names.Length; i++)
+            {
+                b.art.Kind = i;
+                using (var f = Graphics.FromImage(b.frame))
+                {
+                    f.Clear(Color.Transparent);
+                    b.art.Paint(f, 2, new Rhythm(), false, false, 10, false);
+                }
+                if (b.frame.GetPixel(82, 91).A == 0 || b.frame.GetPixel(82, 132).A == 0)
+                    throw new Exception("Missing face or body for " + Art.Names[i]);
+                canvas.DrawImageUnscaled(b.frame, i * Art.W, 0);
+            }
+            lineup.Save("pets.png", ImageFormat.Png);
+        }
+        using (var poses = new Bitmap(Art.W * 4, Art.H))
+        using (var canvas = Graphics.FromImage(poses))
+        {
+            canvas.Clear(Color.FromArgb(30, 31, 51));
+            b.art.Kind = 4;
+            for (int i = 0; i < 4; i++)
+            {
+                var dance = new Rhythm { Dancing = i > 0, Phase = i * Math.PI / 2 };
+                using (var f = Graphics.FromImage(b.frame))
+                {
+                    f.Clear(Color.Transparent);
+                    b.art.Paint(f, 2, dance, false, false, i == 2 ? .2 : 10, false);
+                }
+                if (
+                    b.frame.GetPixel(82, 110).A == 0
+                    || b.frame.GetPixel(0, 90).A != 0
+                    || b.frame.GetPixel(Art.W - 1, 90).A != 0
+                )
+                    throw new Exception("Sunny pose bounds");
+                canvas.DrawImageUnscaled(b.frame, i * Art.W, 0);
+            }
+            poses.Save("sunny.png", ImageFormat.Png);
         }
         CheckRammy();
         EncounterTests.Preview(b.art);
@@ -209,9 +250,9 @@ partial class Buddy
             menu.Save("menu.png", ImageFormat.Png);
         }
         foreach (Control c in b.panel.Controls)
-            if (c.Text == "Cheddar" || c.Text == "Small")
+            if (c.Text == "Sunny" || c.Text == "Small")
                 ((Button)c).PerformClick();
-        if (b.art.Kind != 1 || b.scale != 1)
+        if (b.art.Kind != 4 || b.scale != 1)
             throw new Exception("Selection");
         b.Hover(new Point(-9999, -9999), 20);
         if (b.panel.Visible)
@@ -222,7 +263,7 @@ partial class Buddy
         b.art.Kind = 0;
         b.scale = 2;
         b.LoadPrefs();
-        if (b.art.Kind != 1 || b.scale != 1)
+        if (b.art.Kind != 4 || b.scale != 1)
             throw new Exception("Preferences");
         b.CheckMovement();
         b.CheckMenuDismissal();

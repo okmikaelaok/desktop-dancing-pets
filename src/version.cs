@@ -2,9 +2,9 @@ using System.Reflection;
 
 [assembly: AssemblyTitle(AppIdentity.DisplayName)]
 [assembly: AssemblyProduct(AppIdentity.DisplayName)]
-[assembly: AssemblyVersion("0.7.1.0")]
-[assembly: AssemblyFileVersion("0.7.1.0")]
-[assembly: AssemblyInformationalVersion("0.7.1")]
+[assembly: AssemblyVersion("0.8.0.0")]
+[assembly: AssemblyFileVersion("0.8.0.0")]
+[assembly: AssemblyInformationalVersion("0.8.0")]
 
 static class AppIdentity
 {

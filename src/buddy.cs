@@ -184,7 +184,7 @@ partial class Buddy : Form
             }
             if (p.Length != 6 && p.Length != options.Length + 2)
                 return;
-            art.Kind = (int)Clamp(p[0] - '0', 0, 3);
+            art.Kind = (int)Clamp(p[0] - '0', 0, Art.Names.Length - 1);
             scale = Clamp(p[1] - '0', 2, 4) / 2;
             for (int i = 0; i < p.Length - 2; i++)
                 options[i].Checked = p[i + 2] == '1';

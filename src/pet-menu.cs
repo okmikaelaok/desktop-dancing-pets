@@ -5,7 +5,7 @@ using System.Windows.Forms;
 
 class PetMenu : Form
 {
-    readonly Button[] pets = new Button[4],
+    readonly Button[] pets = new Button[Art.Names.Length],
         sizes = new Button[3];
     readonly ToolStripMenuItem[] options;
     readonly Button[] rows;
@@ -74,24 +74,25 @@ class PetMenu : Form
             Hide();
         };
         int original = art.Kind;
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < pets.Length; i++)
         {
             int k = i;
-            var b = pets[i] = Add(Art.Names[i], 14 + i * 73, 44, 69, 92);
+            var b = pets[i] = Add(Art.Names[i], 14 + i * 58, 44, 56, 92);
             b.TextImageRelation = TextImageRelation.ImageAboveText;
+            b.Font = new Font(Font.FontFamily, 8);
             art.Kind = i;
             using (var f = new Bitmap(Art.W, Art.H))
             {
                 using (var g = Graphics.FromImage(f))
                     art.Paint(g, 2, new Rhythm(), false, false, 10, false);
-                b.Image = new Bitmap(58, 58);
+                b.Image = new Bitmap(50, 50);
                 using (var g = Graphics.FromImage(b.Image))
                 {
                     g.InterpolationMode = InterpolationMode.NearestNeighbor;
                     g.DrawImage(
                         f,
-                        new Rectangle(0, 0, 58, 58),
-                        new Rectangle(24, 40, 116, 116),
+                        new Rectangle(0, 0, 50, 50),
+                        new Rectangle(21, 36, 122, 122),
                         GraphicsUnit.Pixel
                     );
                 }
@@ -153,7 +154,7 @@ class PetMenu : Form
 
     public void Sync(int kind, double scale, DockSpot position)
     {
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < pets.Length; i++)
             Highlight(pets[i], kind == i);
         for (int i = 0; i < 3; i++)
             Highlight(sizes[i], scale == 1 + i * .5);
