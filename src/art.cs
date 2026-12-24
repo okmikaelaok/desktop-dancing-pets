@@ -188,7 +188,7 @@ partial class Art
             ? 0
             : hop
                 + (
-                    dance ? swing * swing * ((Duet ? 9 : 3) + 3 * r.Energy) + 15 * r.Pulse
+                    dance ? Math.Abs(swing) * (Duet ? 17 : 12)
                     : walk ? 4 * Math.Abs(swing)
                     : 0
                 );
@@ -255,7 +255,7 @@ partial class Art
         if (Kind != 0)
             Animal(g, t, phase, happy, dance, held);
         else
-            Helmet(g, t, phase, happy, dance, held, left, walk, r.Pulse);
+            Helmet(g, t, phase, happy, dance, held, left, walk, swing * swing);
         if (Mog && !happy && !held)
         {
             int eye = Kind == 3 ? -10 : 5;
@@ -284,7 +284,7 @@ partial class Art
                         : held ? 100
                         : happy ? 82 + 22 * Math.Sin(16 * t)
                         : Mog ? (left == (side < 0) ? 105 : 26)
-                        : dance ? 60 + side * swing * 36 + 32 * r.Pulse
+                        : dance ? 66 + side * swing * 48
                         : walk ? 20 + side * swing * 24
                         : 5 + 4 * Math.Sin(t * 3)
                     )

@@ -1,17 +1,16 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.7.0</strong> · In development</p>
+  <p><strong>v0.7.1</strong> · In development</p>
   <p>A Windows companion that dances to your music.</p>
   <p><a href="#features">Features</a> · <a href="#gallery">Gallery</a> · <a href="#install">Install</a> · <a href="#build--test">Build & Test</a> · <a href="LICENSE">License</a></p>
 </div>
 
 ## Features
 
-- Turn on **React to playback**. The pet starts moving immediately. Sudden rises in playback level lift its arms and give it a little hop. The estimated tempo guides the sway between hits. Hover to see the estimate.
-- Click **Tap tempo** at least three times to the beat to set the timing for this session. Choose **Auto** to resume detection. To dance through silence, enable **Dance all the time**.
+- Turn on **React to playback** for the classic dance. Your pet dances at a steady pace while audio plays and stops immediately on silence or mute. Enable **Dance all the time** to keep dancing through silence.
 
-- Select **Free** and enable **Walk along the taskbar** to dance across the screen. Playback intensity and the bounce of each step control travel speed.
+- Select **Free** and enable **Walk along the taskbar** to dance across the screen. Your pet moves forward with each step.
 - Hover over your pet or right-click the tray icon and choose **Dock position**. Pick a corner to pause travel, visits and encounters while keeping the dance animation. Choose **Free** or drag the pet away to undock. The app remembers the corner and monitor.
 - See the [concept and future ideas](docs/concept-idea.md) for a movie setup and possible next features.
 
@@ -21,7 +20,7 @@
 
 ## Gallery
 
-![Tempo controls showing a simulated 128 BPM groove](docs/images/v0.5.0/tempo.png)
+![Pet selection and docking controls](docs/images/v0.3.0/docking.png)
 
 ![Rammy at rest, dancing, getting hearts and posing in sunglasses](docs/images/v0.3.0/rammy-poses.png)
 
@@ -40,8 +39,6 @@ Move your pointer onto the pet and hover for 0.4 seconds to open settings. The m
 The app reads peak levels from active Windows playback devices. It never uses the microphone or saves sound. The pet reacts on the next animation frame to playback or silence. Muted and zero-volume outputs are skipped when Windows exposes their volume controls. Even a notification can trigger dancing. Continuous dancing overrides audio and mute. Allow up to eight seconds for a newly connected device to appear.
 
 ## Limitations
-
-Automatic tempo estimates cover 60 to 190 BPM. The Windows playback meter can flatten loud passages or combine multiple apps. Irregular beats can also produce a half-time or double-time estimate. The meter measures overall loudness, so a kick can go undetected in a loud mix. Beat accents work even while the menu says **Finding the beat**.
 
 With visits enabled and your buddy free, the app checks small floating ChatGPT windows and periodically renders the large transparent ChatGPT overlay in memory to locate the pet. It discards each frame after measuring the visible shape. No images are saved or sent anywhere. Once the overlay is detected, automatic tracking takes priority over saved desktop spots for that session.
 
@@ -74,4 +71,4 @@ Tests compile a separate executable and run it with `/test` in `artifacts/test-r
 
 ## License & Credits
 
-See [GNU GPL v3](LICENSE). Rammy is drawn at runtime by [the pixel art renderer](src/rammy.cs). His headphones light up with the beat, his antenna sways, and his boots kick out as he dances. [CSharpier](https://github.com/belav/csharpier) is a development tool excluded from the executable.
+See [GNU GPL v3](LICENSE). Rammy is drawn at runtime by [the pixel art renderer](src/rammy.cs). His headphones light up as he bounces, his antenna sways, and his boots kick out as he dances. [CSharpier](https://github.com/belav/csharpier) is a development tool excluded from the executable.

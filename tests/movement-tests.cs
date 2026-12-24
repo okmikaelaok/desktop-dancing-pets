@@ -184,7 +184,7 @@ partial class Buddy
         left = true;
         for (int i = 0; i < 30; i++)
         {
-            rhythm.Update(i / 30.0, 1.0 / 30, .4);
+            rhythm.Update(1.0 / 30, .4);
             Travel(area, 1.0 / 30);
         }
         if (start - x < 30)

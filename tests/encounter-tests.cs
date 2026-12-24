@@ -118,7 +118,7 @@ static class EncounterTests
     public static void Preview(Art art)
     {
         var rhythm = new Rhythm();
-        rhythm.Update(.25, .03, 0);
+        rhythm.Update(.03, 0);
         art.Duet = true;
         art.Mog = true;
         using (var sheet = new Bitmap(4 * Art.W, Art.H))

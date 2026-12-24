@@ -20,8 +20,6 @@ partial class Buddy
             {
                 rhythm.Dancing = i == 1 || i == 3;
                 rhythm.Phase = i == 1 ? 1.18 : 4.7;
-                rhythm.Energy = .72;
-                rhythm.Pulse = .25;
                 art.Mog = art.Duet = i == 3;
                 g.Clear(Color.Transparent);
                 art.Paint(g, 2, rhythm, false, i == 3, i == 2 ? .27 : 4, false);

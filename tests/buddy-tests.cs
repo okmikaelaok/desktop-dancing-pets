@@ -48,7 +48,7 @@ partial class Buddy
         x = 1330;
         y = 1080;
         left = false;
-        rhythm.Update(1, .03, .6);
+        rhythm.Update(.03, .6);
         for (int i = 0; i < 30 && !art.Duet; i++)
         {
             Travel(area, .03);
@@ -60,7 +60,7 @@ partial class Buddy
         if (art.Duet || !returning)
             throw new Exception("Resume travel");
         x = 1000;
-        rhythm.Update(10, .03, 0);
+        rhythm.Update(.03, 0);
         UpdateVisit(pet, pointer, area, 23, false);
         if (encounter.Active)
             throw new Exception("Early visit");
@@ -94,9 +94,28 @@ partial class Buddy
         Home();
     }
 
+    static void CheckClassicDance()
+    {
+        var steady = new Rhythm();
+        var edm = new Rhythm();
+        for (int i = 0; i < 400; i++)
+        {
+            steady.Update(.03, .04);
+            edm.Update(.03, i % 11 == 0 ? 1 : .15);
+            if (!steady.Dancing || !edm.Dancing || steady.Phase != edm.Phase)
+                throw new Exception("Playback peaks changed the classic dance");
+        }
+        edm.Update(.03, 0, true);
+        if (!edm.Dancing)
+            throw new Exception("Continuous dance stopped during silence");
+        edm.Update(.03, 0);
+        if (edm.Dancing)
+            throw new Exception("Silent playback did not stop the dance");
+    }
+
     static void RunTests()
     {
-        var demo = TempoTests.Run();
+        CheckClassicDance();
         EncounterTests.Run();
         using (var b = new Buddy(true))
         {
@@ -109,7 +128,7 @@ partial class Buddy
                         {
                             try
                             {
-                                RunWindowTests(b, demo);
+                                RunWindowTests(b);
                             }
                             catch (Exception error)
                             {
@@ -129,7 +148,7 @@ partial class Buddy
         }
     }
 
-    static void RunWindowTests(Buddy b, Rhythm demo)
+    static void RunWindowTests(Buddy b)
     {
         b.timer.Stop();
         b.TickPet();
@@ -145,7 +164,7 @@ partial class Buddy
         {
             double peak = b.audio.Peak(b.Now);
             max = Math.Max(max, peak);
-            b.rhythm.Update(b.Now, .02, peak);
+            b.rhythm.Update(.02, peak);
             System.Threading.Thread.Sleep(20);
         }
         report += " peak " + max + " live dance=" + b.rhythm.Dancing;
@@ -156,7 +175,7 @@ partial class Buddy
             for (int i = 0; i < 4; i++)
             {
                 for (int j = 0; j < 90; j++)
-                    b.rhythm.Update(i * 3 + j / 30.0, 1.0 / 30, i == 2 && j % 15 != 0 ? .42 : 0);
+                    b.rhythm.Update(1.0 / 30, i == 2 && j % 15 != 0 ? .42 : 0);
                 if (b.rhythm.Dancing != (i == 2))
                     throw new Exception("Dance transition");
                 b.art.Kind = i;
@@ -172,10 +191,10 @@ partial class Buddy
         CheckRammy();
         EncounterTests.Preview(b.art);
         var r = new Rhythm();
-        r.Update(0, .03, .5);
+        r.Update(.03, .5);
         if (!r.Dancing)
             throw new Exception("Start");
-        r.Update(.03, .03, 0);
+        r.Update(.03, 0);
         if (r.Dancing)
             throw new Exception("Stop");
         Point center = new Point((int)b.x, (int)b.y - 80);
@@ -184,7 +203,6 @@ partial class Buddy
         b.Hover(center, 10.5);
         if (!b.panel.Visible)
             throw new Exception("Hover");
-        b.panel.ShowTempo(demo, true);
         using (var menu = new Bitmap(b.panel.Width, b.panel.Height))
         {
             b.panel.DrawToBitmap(menu, b.panel.ClientRectangle);
