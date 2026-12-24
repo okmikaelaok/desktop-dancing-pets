@@ -1,9 +1,25 @@
-.tools/
-.vs/
+# Build outputs
 bin/
 obj/
 *.exe
 *.pdb
+
+# Development tools
+.tools/
+.vs/
+.idea/
 *.user
+*.suo
+
+# Test artifacts
 /artifacts/
+
+# Local documentation
 /docs/old-images/
+/docs/dev-ideas.md
+/docs/concept-ideas.md
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
