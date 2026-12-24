@@ -54,6 +54,26 @@ static class EncounterTests
             mock.Hide();
             Check(finder.Find(1.2, Screen.PrimaryScreen.WorkingArea).IsEmpty, "Ignore hidden pet");
         }
+        var actual = new PetFinder();
+        var screen = Screen.PrimaryScreen.WorkingArea;
+        actual.MarkDesktop(new Point(screen.Right - 100, screen.Bottom - 75));
+        var probe = actual.Find(0, screen);
+        if (!probe.IsEmpty)
+        {
+            var live = new Encounter();
+            live.Update(
+                probe,
+                screen,
+                probe.Left + probe.Width / 2,
+                probe.Top + probe.Height / 2 + 75,
+                1.5,
+                0,
+                false,
+                true
+            );
+            Check(live.Performing && live.Mog, "Live target encounter");
+        }
+        System.IO.File.WriteAllText("target-check.txt", actual.Status + " " + probe);
         var e = new Encounter();
         e.Update(pet, zone, 200, 1080, 1, 1, false, false);
         Check(!e.Active, "No distant contact");

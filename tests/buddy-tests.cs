@@ -160,6 +160,7 @@ partial class Buddy
             if (r.Dancing)
                 throw new Exception("Stop");
             Point center = new Point((int)b.x, (int)b.y - 80);
+            b.Hover(new Point(-9999, -9999), 9);
             b.Hover(center, 10);
             b.Hover(center, 10.5);
             if (!b.panel.Visible)
@@ -190,6 +191,7 @@ partial class Buddy
                 throw new Exception("Preferences");
             b.CheckMovement();
             b.CheckMenuDismissal();
+            b.CheckPlacement();
             System.IO.File.Delete(System.IO.Path.Combine(b.folder, "preferences.txt"));
             System.IO.Directory.Delete(b.folder);
             System.IO.File.WriteAllText(
@@ -201,7 +203,7 @@ partial class Buddy
                     + b.audio.RawPeak
                     + " audible="
                     + b.audio.AudiblePeak
-                    + " menu dismissal, movement, docking, encounter, instant, preferences and hover checks passed"
+                    + " feather fall, free placement, chase hover, saved spots, menu dismissal, movement, docking, encounter, instant, preferences and hover checks passed"
             );
             b.Close();
         }

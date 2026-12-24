@@ -134,7 +134,9 @@ partial class Buddy : Form
             string prefs = art.Kind.ToString() + ((int)(scale * 2)).ToString();
             foreach (var o in options)
                 prefs += o.Checked ? "1" : "0";
-            prefs += "|" + (int)spot + "|" + monitor;
+            prefs += "|" + (int)spot + "|" + monitor + "|" + finder.SavedSpot;
+            if (placed.HasValue)
+                prefs += "|" + placed.Value.X + "|" + placed.Value.Y;
             System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "preferences.txt"), prefs);
         }
         catch (System.IO.IOException) { }
@@ -154,9 +156,22 @@ partial class Buddy : Form
                 );
             string[] fields = System.IO.File.ReadAllText(path).Split('|');
             string p = fields[0];
-            int saved;
+            int saved,
+                px,
+                py;
+            placed = null;
             if (
-                fields.Length == 3
+                fields.Length == 6
+                && int.TryParse(fields[4], out px)
+                && int.TryParse(fields[5], out py)
+            )
+            {
+                Point candidate = new Point(px, py);
+                if (Screen.FromPoint(candidate).WorkingArea.Contains(px, py - 1))
+                    placed = candidate;
+            }
+            if (
+                fields.Length >= 3
                 && int.TryParse(fields[1], out saved)
                 && saved >= 0
                 && saved < SpotNames.Length
@@ -164,6 +179,8 @@ partial class Buddy : Form
             {
                 spot = (DockSpot)saved;
                 monitor = fields[2];
+                if (fields.Length >= 4)
+                    finder.RestoreSpot(fields[3]);
             }
             if (p.Length != 6 && p.Length != options.Length + 2)
                 return;
@@ -226,8 +243,12 @@ partial class Buddy : Form
             ContextMenuStrip.Close(ToolStripDropDownCloseReason.AppClicked);
     }
 
+    Point hoverPointer = Cursor.Position;
+
     bool Hover(Point mouse, double t)
     {
+        bool moved = mouse != hoverPointer;
+        hoverPointer = mouse;
         bool over = Math.Abs(mouse.X - x) < 45 * scale && mouse.Y > y - 110 * scale && mouse.Y < y;
         if (!over)
         {
@@ -251,14 +272,20 @@ partial class Buddy : Form
             if (t > leaveAt)
                 panel.Hide();
         }
+        else if (visited || returning || drifting || encounter.Active)
+        {
+            hoverAt = -1;
+            if (over)
+                dismissed = true;
+        }
         else if (over && !dismissed)
         {
-            if (hoverAt < 0)
+            if (hoverAt < 0 && moved)
                 hoverAt = t;
-            if (t - hoverAt > .4)
+            if (hoverAt >= 0 && t - hoverAt > .4)
                 ShowSettings();
         }
-        return over || panel.Visible;
+        return panel.Visible || (over && hoverAt >= 0 && !dismissed);
     }
 
     Buddy(bool test = false)
@@ -277,10 +304,16 @@ partial class Buddy : Form
             hoverAt = -1;
             dismissed = true;
         };
+        var petStatus = new ToolStripMenuItem() { Enabled = false };
+        ContextMenuStrip.Items.Add(petStatus);
         ContextMenuStrip.Opening += delegate
         {
             outsideMenuSince = -1;
             panel.Hide();
+            petStatus.Text =
+                spot != DockSpot.Free ? "Docked. Visits paused"
+                : !social.Checked ? "Pet visits off"
+                : finder.Status;
             status.Text =
                 AppIdentity.DisplayName
                 + "   /   "
@@ -340,6 +373,17 @@ partial class Buddy : Form
             if (!panel.Visible)
                 dismissed = true;
         };
+        roam.CheckedChanged += delegate
+        {
+            if (roam.Checked)
+                placed = null;
+            else if (drifting)
+            {
+                StopDrift();
+                returning = false;
+                placed = new Point((int)x, (int)y);
+            }
+        };
         foreach (var option in options)
             option.CheckedChanged += delegate
             {
@@ -377,6 +421,7 @@ partial class Buddy : Form
             delegate
             {
                 finder.Forget();
+                Sync();
                 markingUntil = 0;
             }
         );
@@ -399,6 +444,11 @@ partial class Buddy : Form
         );
         Home();
         RestoreScreen();
+        if (spot == DockSpot.Free && !roam.Checked && placed.HasValue)
+        {
+            x = placed.Value.X;
+            y = placed.Value.Y;
+        }
         Location = new Point((int)x - Width / 2, (int)y - Height);
         using (var iconFrame = new Bitmap(32, 32))
         {
@@ -452,8 +502,14 @@ partial class Buddy : Form
 
     void Home()
     {
+        StopDrift();
         if (tray != null && spot != DockSpot.Free)
             SetSpot(DockSpot.Free);
+        if (tray != null && placed.HasValue)
+        {
+            placed = null;
+            Sync();
+        }
         Rectangle area = Screen.FromPoint(Cursor.Position).WorkingArea;
         x = area.Right - 150;
         y = area.Bottom;
@@ -468,6 +524,7 @@ partial class Buddy : Form
         base.OnMouseDown(e);
         if (e.Button != MouseButtons.Left)
             return;
+        StopDrift();
         encounter.Cancel();
         visited = false;
         Capture = held = true;
@@ -481,14 +538,22 @@ partial class Buddy : Form
         base.OnMouseUp(e);
         if (!held || e.Button != MouseButtons.Left)
             return;
+        DragTo(Cursor.Position);
         dropped = dragged;
+        if (dropped)
+        {
+            PlaceHere(CurrentScreen().WorkingArea);
+            finder.Refresh();
+            dismissed = true;
+        }
         held = Capture = false;
         if (!dragged)
             petTime = Now;
-        restUntil = Now + 1.6;
+        if (!dragged || !roam.Checked)
+            restUntil = Now + 1.6;
         stillSince = Now;
         visited = false;
-        returning = roam.Checked;
+        returning = spot == DockSpot.Free && !dragged && (placed.HasValue || roam.Checked);
     }
 
     static double Clamp(double v, double lo, double hi)
@@ -576,19 +641,7 @@ partial class Buddy : Form
         walking = false;
         double margin = 50 * scale;
         if (held)
-        {
-            int dx = mouse.X - press.X,
-                dy = mouse.Y - press.Y;
-            if (Math.Abs(dx) + Math.Abs(dy) > 4)
-                dragged = true;
-            if (dragged)
-            {
-                if (spot != DockSpot.Free)
-                    SetSpot(DockSpot.Free);
-                x = anchor.X + dx;
-                y = anchor.Y + dy;
-            }
-        }
+            DragTo(mouse);
         Rectangle area = Screen.FromPoint(new Point((int)x, (int)y - 2)).WorkingArea;
         double floor = area.Bottom;
         bool hovering = Hover(mouse, t);
@@ -597,10 +650,13 @@ partial class Buddy : Form
             markingUntil = 0;
             if (mouse.Y >= Screen.FromPoint(mouse).WorkingArea.Bottom - 200 || !finder.Mark(mouse))
                 finder.MarkDesktop(mouse);
+            Sync();
             tray.ShowBalloonTip(
                 2000,
                 AppIdentity.DisplayName,
-                "Pet spot marked for this session.",
+                finder.SavedSpot != ""
+                    ? "Pet spot saved across restarts."
+                    : "Pet spot follows this window for this session.",
                 ToolTipIcon.Info
             );
             preferCursor = false;
@@ -621,6 +677,7 @@ partial class Buddy : Form
         UpdateVisit(pet, mouse, area, t, hovering);
         if (encounter.Active)
         {
+            StopDrift();
             if (!panel.Visible && !ContextMenuStrip.Visible)
             {
                 Go(
@@ -631,22 +688,9 @@ partial class Buddy : Form
                 left = x > (visited ? mouse.X : pet.Left + pet.Width / 2);
             }
         }
-        else if (
-            !held
-            && !hovering
-            && !ContextMenuStrip.Visible
-            && t > restUntil
-            && (roam.Checked || returning)
-        )
+        else if (!held && !hovering && !ContextMenuStrip.Visible && t > restUntil)
         {
-            if (y != floor)
-                Go(x, floor, 300 * dt * scale);
-            else
-            {
-                returning = false;
-                if (roam.Checked)
-                    Travel(area, dt);
-            }
+            ResumePosition(area, dt);
         }
         if (!held)
         {
@@ -662,7 +706,17 @@ partial class Buddy : Form
         using (var g = Graphics.FromImage(frame))
         {
             g.Clear(Color.Transparent);
-            art.Paint(g, Now, rhythm, walking, left, Now - petTime, held && dragged);
+            art.Paint(
+                g,
+                Now,
+                rhythm,
+                walking,
+                left,
+                Now - petTime,
+                held && dragged,
+                drifting,
+                tilt
+            );
         }
     }
 
@@ -721,6 +775,7 @@ partial class Buddy : Form
                 {
                     var area = Screen.PrimaryScreen.WorkingArea;
                     app.finder.MarkDesktop(new Point(area.Right - 100, area.Bottom - 75));
+                    app.Sync();
                     app.x = area.Right - 220;
                     app.y = area.Bottom;
                 }

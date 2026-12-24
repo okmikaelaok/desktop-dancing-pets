@@ -170,13 +170,15 @@ partial class Art
         bool walk,
         bool left,
         double affection,
-        bool held
+        bool held,
+        bool drifting = false,
+        double tilt = 0
     )
     {
         g.InterpolationMode = InterpolationMode.NearestNeighbor;
         g.PixelOffsetMode = PixelOffsetMode.Half;
         bool happy = affection < 1.35,
-            dance = (Duet || r.Dancing) && !held;
+            dance = (Duet || r.Dancing) && !held && !drifting;
         double phase = dance ? r.Phase : t * 9,
             swing = Math.Sin(phase);
         double hop = happy
@@ -195,10 +197,12 @@ partial class Art
             : dance ? swing * 7
             : walk ? swing * 2
             : 0;
-        if (!held)
+        if (!held && !drifting)
             using (var shadow = new SolidBrush(Color.FromArgb(65, 13, 14, 48)))
                 g.FillEllipse(shadow, 55 + (int)bounce / 3, 151, 54 - (int)bounce * 2 / 3, 6);
         g.TranslateTransform(82, 154);
+        if (drifting)
+            g.RotateTransform((float)tilt);
         for (int i = 0; i < 2; i++)
         {
             int side = i * 2 - 1;
@@ -276,7 +280,8 @@ partial class Art
                 (float)(
                     -side
                     * (
-                        held ? 100
+                        drifting ? 80 + side * tilt * 2
+                        : held ? 100
                         : happy ? 82 + 22 * Math.Sin(16 * t)
                         : Mog ? (left == (side < 0) ? 105 : 26)
                         : dance ? 66 + side * swing * 48

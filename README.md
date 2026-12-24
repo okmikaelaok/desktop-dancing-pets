@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.3.0</strong> · In development</p>
+  <p><strong>v0.4.0</strong> · In development</p>
   <p>A Windows companion that dances to your music.</p>
   <p><a href="#features">Features</a> · <a href="#gallery">Gallery</a> · <a href="#install">Install</a> · <a href="#build--test">Build & Test</a> · <a href="LICENSE">License</a></p>
 </div>
@@ -14,7 +14,7 @@
 
 - Enable **Meet ChatGPT pets** to start a six-second dance or sunglasses pose on contact. This works mid-dance, too. Your buddy pauses beside the other pet, faces it, then continues on its way. Drop your buddy nearby to start another round. Only your desktop pet moves.
 - Leave the pointer still for 15 seconds. Your buddy looks for a ChatGPT pet or visits your cursor on the same monitor. With both enabled, it alternates when both targets are available. Each visit gets a six-second dance or sunglasses pose, even in silence. Moving the pointer ends a cursor visit. Docking pauses visits.
-- Right-click Desktop Dancing Pets, select **Mark ChatGPT pet in 3 seconds**, then point at the pet. A spot near the taskbar stays fixed. A spot higher up inside ChatGPT follows the window. Select **Forget marked spot** to clear it.
+- Right-click Desktop Dancing Pets, select **Mark ChatGPT pet in 3 seconds**, then point at the pet. A desktop spot near the taskbar survives restarts. A spot inside the upper part of ChatGPT follows its window for that session. The right-click menu shows which target is available. Select **Forget marked spot** to clear it.
 
 ## Gallery
 
@@ -24,11 +24,11 @@
 
 ## Install
 
-Run `./scripts/build.ps1` from the project root in PowerShell, then open `bin/desktop-dancing-pets.exe`. The optional `/bottom-right` argument marks a spot above the primary taskbar for this session.
+Run `./scripts/build.ps1` from the project root in PowerShell, then open `bin/desktop-dancing-pets.exe`. The optional `/bottom-right` argument saves a meeting spot 100 pixels from the right and 75 pixels above the primary work area bottom.
 
-Hover for 0.4 seconds to open settings beside your pet. Choose Rammy the robot, Cheddar the cat, Mochi the bunny or Clover the frog. Choices are saved in %LOCALAPPDATA%\desktop-dancing-pets\preferences.txt. Free pets start above the taskbar on the monitor containing your pointer.
+Move your pointer onto the pet and hover for 0.4 seconds to open settings. The menu stays closed when the pet approaches the pointer. Choose Rammy the robot, Cheddar the cat, Mochi the bunny or Clover the frog. Choices are saved in %LOCALAPPDATA%\desktop-dancing-pets\preferences.txt. Pets without a saved position start above the taskbar on the monitor containing your pointer.
 
-- Click to get heart eyes and a hop. Drag to move the robot, including between monitors.
+- Click to get heart eyes and a hop. Drag to move your pet between monitors. With **Walk along the taskbar** on, the pet waits half a second after release, sways gently down and slows before landing. Turn walking off to save the drop position and return there after visits.
 - Right-click the robot or its notification area icon to change size, turn off visits or walking, toggle audio response, try continuous dancing, or quit. Move the pointer outside the menu and its submenus for 0.4 seconds to dismiss them.
 - Double-click the notification area icon to call the robot back. Calling a docked pet releases it from its corner.
 

@@ -46,6 +46,36 @@ class PetFinder
 
     bool chatVisible;
     Point? desktopSpot;
+    public string SavedSpot
+    {
+        get { return desktopSpot.HasValue ? desktopSpot.Value.X + "," + desktopSpot.Value.Y : ""; }
+    }
+
+    public void RestoreSpot(string value)
+    {
+        var parts = value.Split(',');
+        int x,
+            y;
+        if (parts.Length == 2 && int.TryParse(parts[0], out x) && int.TryParse(parts[1], out y))
+            MarkDesktop(new Point(x, y));
+    }
+
+    public string Status
+    {
+        get
+        {
+            if (current != IntPtr.Zero)
+                return "Floating pet detected";
+            if (desktopSpot.HasValue)
+                return chatVisible ? "Saved pet spot" : "Waiting for ChatGPT";
+            return pinned != IntPtr.Zero ? "Window spot" : "No pet found. Mark a spot";
+        }
+    }
+
+    public void Refresh()
+    {
+        nextScan = 0;
+    }
 
     public void MarkDesktop(Point point)
     {
@@ -289,7 +319,7 @@ class Encounter
             (float)(cx + (standLeft ? -spacing : spacing)),
             (float)Math.Min(area.Bottom, Math.Max(area.Top + 135 * scale, cy + 48 * scale))
         );
-        double extra = dropped ? 50 * scale : 0;
+        double extra = dropped ? 50 * scale : 8 * scale;
         bool touching =
             Math.Abs(x - cx) <= spacing + extra
             && Math.Abs(y - 50 * scale - cy) <= radius + 52 * scale + extra;
