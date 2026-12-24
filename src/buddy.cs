@@ -205,6 +205,7 @@ partial class Buddy : Form
             ),
             (int)Clamp(y - panel.Height * .7, area.Top, area.Bottom - panel.Height)
         );
+        panel.ShowTempo(rhythm, listen.Checked);
         panel.Show(this);
         leaveAt = Now + .65;
     }
@@ -321,6 +322,8 @@ partial class Buddy : Form
                     art.Duet ? "Dance-off"
                     : !listen.Checked ? "Listening off"
                     : audio.Count == 0 ? "No audio output"
+                    : rhythm.Dancing && rhythm.Bpm > 0
+                        ? rhythm.Style + (rhythm.Manual ? " " : " ~") + rhythm.Bpm + " BPM"
                     : rhythm.Dancing ? "Dancing"
                     : "Listening"
                 );
@@ -368,6 +371,14 @@ partial class Buddy : Form
             options,
             SetSpot
         );
+        panel.TapButton.Click += delegate
+        {
+            rhythm.Tap(Now);
+        };
+        panel.AutoButton.Click += delegate
+        {
+            rhythm.Auto();
+        };
         panel.VisibleChanged += delegate
         {
             if (!panel.Visible)
@@ -625,7 +636,9 @@ partial class Buddy : Form
             dt = Clamp(t - previous, .001, .1);
         previous = t;
         float level = listen.Checked ? audio.Peak(t) : 0;
-        rhythm.Update(t, dt, party.Checked ? .4 : level);
+        rhythm.Update(t, dt, level, party.Checked);
+        if (panel.Visible)
+            panel.ShowTempo(rhythm, listen.Checked);
         Point mouse = Cursor.Position;
         if (mouse != last)
         {

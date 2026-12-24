@@ -96,116 +96,131 @@ partial class Buddy
 
     static void RunTests()
     {
+        var demo = TempoTests.Run();
+        EncounterTests.Run();
         using (var b = new Buddy(true))
         {
-            EncounterTests.Run();
-            b.Show();
-            b.timer.Stop();
-            b.TickPet();
-            string report =
-                "Outputs " + b.audio.Count + " " + b.audio.Error + " bounds " + b.Bounds;
-            NativeRect rect;
-            GetWindowRect(b.Handle, out rect);
-            report +=
-                " actual "
-                + rect.l
-                + ","
-                + rect.t
-                + " "
-                + (rect.r - rect.l)
-                + "x"
-                + (rect.b - rect.t);
-            b.CheckVisits();
-            report += " dancing contact, idle pet and cursor visits passed";
-            double max = 0;
-            for (int k = 0; k < 65; k++)
+            Exception failure = null;
+            b.Shown += delegate
             {
-                double peak = b.audio.Peak(b.Now);
-                max = Math.Max(max, peak);
-                b.rhythm.Update(b.Now, .02, peak);
-                System.Threading.Thread.Sleep(20);
-            }
-            report += " peak " + max + " live dance=" + b.rhythm.Dancing;
-            using (var sheet = new Bitmap(Art.W * 4, Art.H))
-            using (var g = Graphics.FromImage(sheet))
-            {
-                g.Clear(Color.FromArgb(39, 40, 63));
-                for (int i = 0; i < 4; i++)
-                {
-                    for (int j = 0; j < 90; j++)
-                        b.rhythm.Update(
-                            i * 3 + j / 30.0,
-                            1.0 / 30,
-                            i == 2 && j % 15 != 0 ? .42 : 0
-                        );
-                    if (b.rhythm.Dancing != (i == 2))
-                        throw new Exception("Dance transition");
-                    b.art.Kind = i;
-                    using (var f = Graphics.FromImage(b.frame))
-                    {
-                        f.Clear(Color.Transparent);
-                        b.art.Paint(f, 2.26, b.rhythm, i == 1, true, i == 3 ? .3 : 3, false);
-                    }
-                    g.DrawImageUnscaled(b.frame, i * Art.W, 0);
-                }
-                sheet.Save("preview.png", ImageFormat.Png);
-            }
-            CheckRammy();
-            EncounterTests.Preview(b.art);
-            var r = new Rhythm();
-            r.Update(0, .03, .5);
-            if (!r.Dancing)
-                throw new Exception("Start");
-            r.Update(.03, .03, 0);
-            if (r.Dancing)
-                throw new Exception("Stop");
-            Point center = new Point((int)b.x, (int)b.y - 80);
-            b.Hover(new Point(-9999, -9999), 9);
-            b.Hover(center, 10);
-            b.Hover(center, 10.5);
-            if (!b.panel.Visible)
-                throw new Exception("Hover");
-            using (var menu = new Bitmap(b.panel.Width, b.panel.Height))
-            {
-                b.panel.DrawToBitmap(menu, b.panel.ClientRectangle);
-                menu.Save("menu.png", ImageFormat.Png);
-            }
-            foreach (Control c in b.panel.Controls)
-                if (c.Text == "Cheddar" || c.Text == "Small")
-                    ((Button)c).PerformClick();
-            if (b.art.Kind != 1 || b.scale != 1)
-                throw new Exception("Selection");
-            b.Hover(new Point(-9999, -9999), 20);
-            if (b.panel.Visible)
-                throw new Exception("Dismiss");
-            b.folder = System.IO.Path.Combine(
-                System.IO.Path.GetTempPath(),
-                Guid.NewGuid().ToString()
-            );
-            b.testing = false;
-            b.Sync();
-            b.art.Kind = 0;
-            b.scale = 2;
-            b.LoadPrefs();
-            if (b.art.Kind != 1 || b.scale != 1)
-                throw new Exception("Preferences");
-            b.CheckMovement();
-            b.CheckMenuDismissal();
-            b.CheckPlacement();
-            System.IO.File.Delete(System.IO.Path.Combine(b.folder, "preferences.txt"));
-            System.IO.Directory.Delete(b.folder);
-            System.IO.File.WriteAllText(
-                "test.txt",
-                report
-                    + " mute reads="
-                    + b.audio.VolumeReads
-                    + " raw="
-                    + b.audio.RawPeak
-                    + " audible="
-                    + b.audio.AudiblePeak
-                    + " feather fall, free placement, chase hover, saved spots, menu dismissal, movement, docking, encounter, instant, preferences and hover checks passed"
-            );
-            b.Close();
+                b.BeginInvoke(
+                    new Action(
+                        delegate
+                        {
+                            try
+                            {
+                                RunWindowTests(b, demo);
+                            }
+                            catch (Exception error)
+                            {
+                                failure = error;
+                            }
+                            finally
+                            {
+                                b.Close();
+                            }
+                        }
+                    )
+                );
+            };
+            Application.Run(b);
+            if (failure != null)
+                throw new Exception("Window tests failed", failure);
         }
+    }
+
+    static void RunWindowTests(Buddy b, Rhythm demo)
+    {
+        b.timer.Stop();
+        b.TickPet();
+        string report = "Outputs " + b.audio.Count + " " + b.audio.Error + " bounds " + b.Bounds;
+        NativeRect rect;
+        GetWindowRect(b.Handle, out rect);
+        report +=
+            " actual " + rect.l + "," + rect.t + " " + (rect.r - rect.l) + "x" + (rect.b - rect.t);
+        b.CheckVisits();
+        report += " dancing contact, idle pet and cursor visits passed";
+        double max = 0;
+        for (int k = 0; k < 65; k++)
+        {
+            double peak = b.audio.Peak(b.Now);
+            max = Math.Max(max, peak);
+            b.rhythm.Update(b.Now, .02, peak);
+            System.Threading.Thread.Sleep(20);
+        }
+        report += " peak " + max + " live dance=" + b.rhythm.Dancing;
+        using (var sheet = new Bitmap(Art.W * 4, Art.H))
+        using (var g = Graphics.FromImage(sheet))
+        {
+            g.Clear(Color.FromArgb(39, 40, 63));
+            for (int i = 0; i < 4; i++)
+            {
+                for (int j = 0; j < 90; j++)
+                    b.rhythm.Update(i * 3 + j / 30.0, 1.0 / 30, i == 2 && j % 15 != 0 ? .42 : 0);
+                if (b.rhythm.Dancing != (i == 2))
+                    throw new Exception("Dance transition");
+                b.art.Kind = i;
+                using (var f = Graphics.FromImage(b.frame))
+                {
+                    f.Clear(Color.Transparent);
+                    b.art.Paint(f, 2.26, b.rhythm, i == 1, true, i == 3 ? .3 : 3, false);
+                }
+                g.DrawImageUnscaled(b.frame, i * Art.W, 0);
+            }
+            sheet.Save("preview.png", ImageFormat.Png);
+        }
+        CheckRammy();
+        EncounterTests.Preview(b.art);
+        var r = new Rhythm();
+        r.Update(0, .03, .5);
+        if (!r.Dancing)
+            throw new Exception("Start");
+        r.Update(.03, .03, 0);
+        if (r.Dancing)
+            throw new Exception("Stop");
+        Point center = new Point((int)b.x, (int)b.y - 80);
+        b.Hover(new Point(-9999, -9999), 9);
+        b.Hover(center, 10);
+        b.Hover(center, 10.5);
+        if (!b.panel.Visible)
+            throw new Exception("Hover");
+        b.panel.ShowTempo(demo, true);
+        using (var menu = new Bitmap(b.panel.Width, b.panel.Height))
+        {
+            b.panel.DrawToBitmap(menu, b.panel.ClientRectangle);
+            menu.Save("menu.png", ImageFormat.Png);
+        }
+        foreach (Control c in b.panel.Controls)
+            if (c.Text == "Cheddar" || c.Text == "Small")
+                ((Button)c).PerformClick();
+        if (b.art.Kind != 1 || b.scale != 1)
+            throw new Exception("Selection");
+        b.Hover(new Point(-9999, -9999), 20);
+        if (b.panel.Visible)
+            throw new Exception("Dismiss");
+        b.folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), Guid.NewGuid().ToString());
+        b.testing = false;
+        b.Sync();
+        b.art.Kind = 0;
+        b.scale = 2;
+        b.LoadPrefs();
+        if (b.art.Kind != 1 || b.scale != 1)
+            throw new Exception("Preferences");
+        b.CheckMovement();
+        b.CheckMenuDismissal();
+        b.CheckPlacement();
+        System.IO.File.Delete(System.IO.Path.Combine(b.folder, "preferences.txt"));
+        System.IO.Directory.Delete(b.folder);
+        System.IO.File.WriteAllText(
+            "test.txt",
+            report
+                + " mute reads="
+                + b.audio.VolumeReads
+                + " raw="
+                + b.audio.RawPeak
+                + " audible="
+                + b.audio.AudiblePeak
+                + " feather fall, free placement, chase hover, saved spots, menu dismissal, movement, docking, encounter, instant, preferences and hover checks passed"
+        );
     }
 }

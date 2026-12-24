@@ -188,13 +188,15 @@ partial class Art
             ? 0
             : hop
                 + (
-                    dance ? Math.Abs(swing) * ((Duet ? 10 : 5) + 7 * r.Energy) + 7 * r.Pulse
+                    dance
+                        ? Math.Abs(swing) * ((Duet ? 10 : 5) + 7 * r.Energy) * r.Pace
+                            + 7 * r.Pulse * r.Pace
                     : walk ? 4 * Math.Abs(swing)
                     : 0
                 );
         double sway =
             held ? Math.Sin(t * 5) * 3
-            : dance ? swing * 7
+            : dance ? swing * (r.Bpm > 0 && r.Bpm < 95 ? 10 : 7)
             : walk ? swing * 2
             : 0;
         if (!held && !drifting)
@@ -284,7 +286,7 @@ partial class Art
                         : held ? 100
                         : happy ? 82 + 22 * Math.Sin(16 * t)
                         : Mog ? (left == (side < 0) ? 105 : 26)
-                        : dance ? 66 + side * swing * 48
+                        : dance ? 66 + side * swing * 48 + (r.Bpm >= 140 ? 18 * r.Pulse : 0)
                         : walk ? 20 + side * swing * 24
                         : 5 + 4 * Math.Sin(t * 3)
                     )

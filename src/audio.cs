@@ -191,31 +191,3 @@ class Audio : IDisposable
         return peak;
     }
 }
-
-class Rhythm
-{
-    public double Pulse,
-        Phase,
-        Energy;
-    public bool Dancing;
-    double average,
-        lastBeat = -1,
-        period = .51;
-
-    public void Update(double time, double dt, double level)
-    {
-        Dancing = level > .003;
-        average += (level - average) * (1 - Math.Exp(-dt * 3));
-        Energy += (Math.Min(1, Math.Sqrt(level) * 2) - Energy) * (1 - Math.Exp(-dt * 10));
-        Pulse *= Math.Exp(-dt * 7);
-        double gap = time - lastBeat;
-        if (level > Math.Max(.007, average * 1.35) && gap > .265)
-        {
-            if (gap < .85)
-                period = .75 * period + .25 * gap;
-            lastBeat = time;
-            Pulse = 1;
-        }
-        Phase += dt * Math.PI / period;
-    }
-}

@@ -5,6 +5,36 @@ using System.Windows.Forms;
 
 class PetMenu : Form
 {
+    public readonly Button TapButton,
+        AutoButton;
+    bool? manualMode;
+    readonly Label tempo = new Label
+    {
+        Bounds = new Rectangle(14, 486, 288, 30),
+        TextAlign = ContentAlignment.MiddleCenter,
+    };
+
+    public void ShowTempo(Rhythm rhythm, bool listening)
+    {
+        string text =
+            rhythm.TapsNeeded == 2 ? "Tap twice more"
+            : rhythm.TapsNeeded == 1 ? "One more tap"
+            : rhythm.Manual ? rhythm.Style + "   /   " + rhythm.Bpm + " BPM"
+            : !listening ? "Playback response off"
+            : !rhythm.Dancing ? "Waiting for playback"
+            : rhythm.Bpm == 0 ? "Finding the beat..."
+            : rhythm.Style + "   /   ~" + rhythm.Bpm + " BPM";
+        if (tempo.Text != text)
+            tempo.Text = text;
+        tempo.ForeColor = rhythm.Bpm > 0 && (listening || rhythm.Manual) ? accent : Color.LightGray;
+        if (manualMode != rhythm.Manual)
+        {
+            manualMode = rhythm.Manual;
+            Highlight(AutoButton, !rhythm.Manual);
+            Highlight(TapButton, rhythm.Manual);
+        }
+    }
+
     readonly Button[] pets = new Button[4],
         sizes = new Button[3];
     readonly ToolStripMenuItem[] options;
@@ -57,8 +87,11 @@ class PetMenu : Form
         ShowInTaskbar = false;
         TopMost = true;
         StartPosition = FormStartPosition.Manual;
-        ClientSize = new Size(316, 308 + options.Length * 36);
+        ClientSize = new Size(316, 382 + options.Length * 36);
         BackColor = Color.FromArgb(30, 31, 51);
+        Controls.Add(tempo);
+        TapButton = Add("Tap tempo", 14, 516, 141, 32);
+        AutoButton = Add("Auto", 161, 516, 141, 32);
         Font = new Font("Segoe UI", 10, FontStyle.Regular, GraphicsUnit.Point);
         Controls.Add(
             new Label
