@@ -1,84 +1,118 @@
 <div align="center">
-  <img src="assets/rammy.png" width="132" alt="Rammy">
+  <img src="assets/rammy.png" width="132" alt="Rammy, a purple robot wearing headphones">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.11.0</strong> · In development</p>
-  <p>A Windows companion that dances to your music.</p>
-  <p><a href="#features">Features</a> · <a href="#gallery">Gallery</a> · <a href="#install">Install</a> · <a href="#build--test">Build & Test</a> · <a href="LICENSE">License</a></p>
+  <p><strong>v0.11.0</strong> · In Development</p>
+  <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
+  <p><a href="#installation-steps">Install</a> | <a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#build--test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
+  <a href="docs/images/v0.11.0/pets.png"><img src="docs/images/v0.11.0/pets.png" width="900" alt="Rammy the robot, Cheddar the tabby, Mochi the bunny, Clover the frog, Sunny the duck and Biscuit the dog"></a>
+  <p><em>From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.</em></p>
 </div>
 
 ## Features
 
-- Turn on **React to playback** for the classic dance. Your pet dances at a steady pace while audio plays and stops immediately on silence or mute. Enable **Dance all the time** to keep dancing through silence.
-
-- Select **Free** and enable **Walk along the taskbar** to dance across the screen. Your pet moves forward with each step.
-- Hover over your pet or right-click the tray icon and choose **Dock position**. Pick a corner to pause travel, visits and encounters while keeping the dance animation. Choose **Free** or drag the pet away to undock. The app remembers the corner and monitor.
-- See the [concept and future ideas](docs/concept-idea.md) for a movie setup and possible next features.
-
-- Enable **Meet ChatGPT pets** to follow a visible ChatGPT pet on the same monitor. Right-click your buddy to check for **Tracking ChatGPT pet**. Your buddy will start a six-second dance or sunglasses pose on contact. This works mid-dance, too. Your buddy pauses beside the other pet, faces it, then continues on its way. Drop your buddy nearby to start another round. Only your desktop pet moves.
-- Leave the pointer still for 15 seconds. Your buddy looks for a ChatGPT pet or visits your cursor on the same monitor. With both enabled, it alternates when both targets are available. Each visit gets a six-second dance or sunglasses pose, even in silence. Moving the pointer ends a cursor visit. Docking pauses visits.
-- For versions of ChatGPT without a detectable overlay, right-click Desktop Dancing Pets, select **Mark ChatGPT pet in 3 seconds**, then point at the pet. A desktop spot near the taskbar survives restarts. A spot inside the upper part of ChatGPT follows its window for that session. The right-click menu shows which target is available. Select **Forget marked spot** to clear it.
+- **Dance along.** Turn on **React to playback** and play audio in Spotify, a browser or another Windows app. Your pet dances at a steady pace and stops on silence or mute. **Dance all the time** keeps the party going even in silence.
+- **Give your pet some attention.** Click for a hop and heart eyes. Hover for 0.4 seconds to choose a pet, change its size or adjust its habits. The menu stays closed when your pet approaches the pointer.
+- **Roam or stay put.** Drag your pet anywhere, even across monitors. With **Walk along the taskbar** on, it pauses for half a second and floats back down. Turn walking off to keep your chosen spot, or pick a corner under **Dock position** to dance there without visits. Drag away or choose **Free** to undock.
+- **Invite a cursor visit.** With **Visit idle cursor** on, leave the pointer still for 15 seconds. Your pet comes over for a six-second dance or sunglasses pose. Move the pointer to end the visit.
+- **Start a dance-off.** Enable **Meet ChatGPT pets** and let your pet bump into a visible ChatGPT pet on the same monitor, or drop it nearby. Your pet turns to face its rival and performs for six seconds. When both idle targets are available, it alternates between them.
 
 ## Gallery
 
-![Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit](docs/images/v0.11.0/pets.png)
+**Sunny’s two dance moves**
 
-Sunny waddles while traveling and bounces on both feet when dancing in place. Dock Sunny or turn off **Walk along the taskbar** to see the bounce.
+Sunny waddles across the taskbar and bounces on both feet in place. Dock Sunny or turn off **Walk along the taskbar** to see the bounce.
 
-![Sunny the duck resting, bouncing, getting hearts and dancing](docs/images/v0.11.0/sunny.png)
+<a href="docs/images/v0.11.0/sunny.png"><img src="docs/images/v0.11.0/sunny.png" width="656" alt="Sunny resting, bouncing, getting heart eyes and flapping both wings"></a>
 
-![Cheddar resting, walking, dancing and reacting to clicks](docs/images/v0.10.0/cheddar.png)
+**The sunglasses showdown**
 
-![Biscuit walking, dancing and reacting to clicks](docs/images/v0.9.0/biscuit.png)
+<a href="docs/images/v0.11.0/dance-off.png"><img src="docs/images/v0.11.0/dance-off.png" width="900" alt="All six pets wearing sunglasses during a dance-off"></a>
 
-![Pet selection and docking controls](docs/images/v0.11.0/menu.png)
+<details>
+<summary>See the settings panel and more pet poses</summary>
 
-![Rammy at rest, dancing, getting hearts and posing in sunglasses](docs/images/v0.8.0/rammy-poses.png)
+**Choose a pet, size and dock position**
 
-![Six pets in sunglasses](docs/images/v0.11.0/dance-off.png)
+<a href="docs/images/v0.11.0/menu.png"><img src="docs/images/v0.11.0/menu.png" width="316" alt="Pet settings with six companions, three sizes, docking controls and five behavior switches"></a>
 
-## Install
+**Rammy**
 
-Run `./scripts/build.ps1` from the project root in PowerShell, then open `bin/desktop-dancing-pets.exe`. The optional `/bottom-right` argument saves a meeting spot 100 pixels from the right and 75 pixels above the primary work area bottom.
+![Rammy at rest, dancing, getting heart eyes and posing in sunglasses](docs/images/v0.8.0/rammy-poses.png)
 
-Move your pointer onto the pet and hover for 0.4 seconds to open settings. The menu stays closed when the pet approaches the pointer. Choose Rammy the robot, Cheddar the golden tabby, Mochi the bunny, Clover the frog, Sunny the duck or Biscuit the dog. Choices are saved in %LOCALAPPDATA%\desktop-dancing-pets\preferences.txt. Pets without a saved position start above the taskbar on the monitor containing your pointer.
+**Cheddar**
 
-- Click to get heart eyes and a hop. Drag to move your pet between monitors. With **Walk along the taskbar** on, the pet waits half a second after release, sways gently down and slows before landing. Turn walking off to save the drop position and return there after visits.
-- Right-click your pet or its notification area icon to change size, turn off visits or walking, toggle audio response, try continuous dancing, or quit. Move the pointer outside the menu and its submenus for 0.4 seconds to dismiss them. Settings opened from the notification area stay open until you visit them or click elsewhere.
-- Double-click the notification area icon to call your pet back. Calling a docked pet releases it from its corner.
+![Cheddar walking, dancing and showing off a tiny cat smile](docs/images/v0.10.0/cheddar.png)
 
-The app reads peak levels from active Windows playback devices. It never uses the microphone or saves sound. The pet reacts on the next animation frame to playback or silence. Muted and zero-volume outputs are skipped when Windows exposes their volume controls. Even a notification can trigger dancing. Continuous dancing overrides audio and mute. Allow up to eight seconds for a newly connected device to appear.
+**Biscuit**
+
+![Biscuit lifting alternating paws and reacting to a click](docs/images/v0.9.0/biscuit.png)
+
+</details>
+
+## Installation Steps
+
+1. On 64-bit Windows, [open the repository](https://github.com/okmikaelaok/desktop-dancing-pets), choose **Code → Download ZIP** and extract it. You can also use a local Git clone.
+2. Open PowerShell in the extracted project folder that contains `src` and `scripts`.
+3. Run `.\scripts\build.ps1`. The script uses the 64-bit .NET Framework 4.x C# compiler included with supported Windows installations.
+4. Run `.\bin\desktop-dancing-pets.exe`. On first launch, look above the taskbar on the monitor with your pointer.
+5. Hover over your pet, choose a companion and enable **React to playback**. Play a song to see your first dance.
+
+**Finding your pet again.** Double-click the notification area icon to call your pet back and release it from its dock. Right-click the pet or tray icon for **Choose pet and settings**, **Come here** or **Quit Desktop Dancing Pets**. Settings opened from the tray stay open until you visit them or click elsewhere.
+
+The app remembers your pet, size, behavior settings and docked monitor in `%LOCALAPPDATA%\desktop-dancing-pets\preferences.txt`.
 
 ## Limitations
 
-With visits enabled and your buddy free, the app checks small floating ChatGPT windows and periodically renders the large transparent ChatGPT overlay in memory to locate the pet. It discards each frame after measuring the visible shape. No images are saved or sent anywhere. Once the overlay is detected, automatic tracking takes priority over saved desktop spots for that session.
+- **Audio detection.** The app reads peak levels from Windows playback devices. It never uses the microphone or saves audio. Any sound, including a notification, can trigger a dance. Muted and zero-volume outputs are skipped when Windows exposes their volume controls. A new device can take up to eight seconds to appear.
+- **Pet visits.** Visits work on the same monitor and pause while docked. A ChatGPT popup can hide the other pet or look like one. Only your Desktop Dancing Pets companion moves.
+- **Overlay privacy.** When **Meet ChatGPT pets** is enabled and your pet is free, the app checks floating ChatGPT windows. It periodically renders the large transparent ChatGPT overlay in memory to locate the pet, then discards the frame. It never saves or sends these images.
 
-An open popup or a change to the overlay can obscure the pet or look like one. On setups that only support manual marking, a saved spot can remain active while ChatGPT is visible. Use **Forget marked spot** to clear it.
+<details>
+<summary>What if my pet cannot find its ChatGPT rival?</summary>
+
+Right-click your pet and look for **Tracking ChatGPT pet**. If your ChatGPT setup has no detectable overlay, select **Mark ChatGPT pet in 3 seconds** and hold the pointer over the other pet for three seconds.
+
+A desktop mark near the taskbar survives restarts. A mark inside the upper part of a ChatGPT window follows that window for the session. The optional `/bottom-right` launch argument saves a mark 100 pixels from the right and 75 pixels above the bottom of the primary work area.
+
+Once the app detects the overlay, live tracking takes priority over saved desktop marks for that session. A manual mark can stay active after the ChatGPT pet moves or hides. Use **Forget marked spot** to clear it.
+
+</details>
+
+## Project Folders
+
+| Folder | What’s inside |
+| --- | --- |
+| [`src/`](src/) | Windows app, pet artwork, animation, audio detection and settings |
+| [`tests/`](tests/) | Checks for pet poses, movement, visits, menus and preferences |
+| [`assets/`](assets/) | Rammy’s portrait |
+| [`docs/`](docs/) | [Concept and future ideas](docs/concept-idea.md) and [versioned screenshots](docs/images/) |
+| [`scripts/`](scripts/) | PowerShell commands for building, formatting and testing |
+| `bin/` | Local executable |
+| `artifacts/` | Local test reports and rendered previews |
+| `.tools/` | Local formatting tools |
 
 ## Build & Test
 
-The build uses the Windows .NET Framework 4.x C# compiler. Formatting requires the .NET 10 runtime. The first format run downloads a pinned CSharpier package into `.tools/`.
+Run these commands in PowerShell from the project root. Quit the running app before replacing the executable in `bin/`.
 
-~~~powershell
-./scripts/format.ps1
-./scripts/format.ps1 -Check
-./scripts/test.ps1
-./scripts/build.ps1
-~~~
+```powershell
+.\scripts\build.ps1
+.\scripts\test.ps1
+```
 
-Tests compile a separate executable and run it with `/test` in `artifacts/test-results/`. The visit checks simulate pointer positions and playback to verify both routines. The tests cover floating windows, pet encounters, preferences and simulated playback. Live audio readings depend on what is playing. Quit the app before replacing the executable in `bin/`.
+The tests build a separate executable and run it with `/test`. Look in `artifacts/test-results/` for the report and pet previews. The tests simulate playback and pointer movement. Live audio readings depend on what’s playing.
 
-## Project layout
+**Format C#** with the .NET 10 runtime installed. The first run downloads a pinned copy of CSharpier and verifies its checksum. Use `-Check` alone to check formatting without editing files.
 
-| Folder | Contents |
-| --- | --- |
-| `src/` | Windows app, pet behavior, rendering, audio, settings and version metadata |
-| `tests/` | Encounter tests and the built-in test runner |
-| `assets/` | Rendered mascot portrait for the README |
-| `scripts/` | PowerShell build, test and formatting commands |
-| `docs/images/` | Versioned screenshots for the README |
-| `bin/` | Local app build, ignored by Git |
-| `artifacts/` | Local test reports, previews and previous builds, ignored by Git |
+```powershell
+.\scripts\format.ps1
+.\scripts\format.ps1 -Check
+```
 
 ## License & Credits
 
-See [GNU GPL v3](LICENSE). Rammy is drawn at runtime by [the pixel art renderer](src/rammy.cs). His headphones light up as he bounces, his antenna sways, and his boots kick out as he dances. [CSharpier](https://github.com/belav/csharpier) is a development tool excluded from the executable.
+Licensed under the [GNU GPLv3](LICENSE). Third-party licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Made by [okmikaelaok](https://github.com/okmikaelaok).
+
+Desktop Dancing Pets is an independent project. It is not affiliated with or endorsed by OpenAI.
