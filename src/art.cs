@@ -85,19 +85,7 @@ partial class Art
             var ear = g.Save();
             g.TranslateTransform(s * 18, -12);
             g.RotateTransform((float)(s * (12 + 7 * Math.Sin(phase))));
-            if (Kind == 1)
-            {
-                for (int j = 0; j < 9; j++)
-                {
-                    int w = 3 + j * 2;
-                    Pixel(g, Ink, -w, -25 + j * 3, w * 2, 3);
-                    if (j > 0)
-                        Pixel(g, fur, 3 - w, -25 + j * 3, w * 2 - 6, 3);
-                    if (j > 2)
-                        Pixel(g, Pink, 7 - w, -25 + j * 3, 2 * w - 14, 3);
-                }
-            }
-            else if (Kind == 2)
+            if (Kind == 2)
             {
                 Puff(g, 0, -12, 9, 21, fur);
                 Pixel(g, Pink, -3, -26, 6, 25);
@@ -107,10 +95,7 @@ partial class Art
             g.Restore(ear);
         }
         Puff(g, 0, 5, frog ? 38 : 36, 24, fur);
-        if (Kind == 1)
-            for (int j = -1; j <= 1; j++)
-                Pixel(g, Shade[Kind], j * 8 - 2, -17, 5, j == 0 ? 10 : 7);
-        if (Kind == 1 || Kind == 2)
+        if (Kind == 2)
         {
             Oval(g, Cream, 0, 14, 11, 7);
         }
@@ -137,11 +122,6 @@ partial class Art
                 Pixel(g, Color.White, x - 2, y - 4, 3, 4);
             }
             Oval(g, Pink, s * 23, frog ? 1 : 12, 5, 3);
-            if (Kind == 1)
-            {
-                Pixel(g, Ink, s * 33 - 7, 9, 14, 2);
-                Pixel(g, Ink, s * 34 - 6, 15, 12, 2);
-            }
         }
         int mouth = frog ? 3 : 12;
         Pixel(g, Ink, -3, mouth, 6, held ? 7 : 3);
@@ -208,12 +188,10 @@ partial class Art
         g.TranslateTransform(82, 154);
         if (drifting)
             g.RotateTransform((float)tilt);
-        if (Kind == Dog)
-            Biscuit(g, t, phase, walk, left, happy, held, dance, hop);
+        if (Kind == Cat || Kind == Dog)
+            DrawLoaf(g, t, phase, walk, left, happy, held, dance, hop);
         else
         {
-            if (Kind == 1)
-                Tail(g, phase, left, bounce);
             for (int i = 0; i < 2; i++)
             {
                 int side = i * 2 - 1;
@@ -318,12 +296,12 @@ partial class Art
                         : i == 1 ? 128
                         : 100
                     ) + (int)(6 * Math.Sin(q * 6));
-                if ((Kind == 4 || Kind == Dog) && i < 2)
+                if ((Kind == 4 || Kind == Dog || Kind == Cat) && i < 2)
                     x = i == 0 ? 8 : 141;
                 int y =
                     (
                         i == 2 ? 44
-                        : Kind == Dog ? 61
+                        : Kind == Dog || Kind == Cat ? 61
                         : 78
                     ) - (int)(q * 41);
                 Icon(

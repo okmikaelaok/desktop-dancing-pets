@@ -229,37 +229,38 @@ partial class Buddy
             }
             poses.Save("sunny.png", ImageFormat.Png);
         }
-        using (var poses = new Bitmap(Art.W * 5, Art.H))
-        using (var canvas = Graphics.FromImage(poses))
-        {
-            canvas.Clear(Color.FromArgb(30, 31, 51));
-            b.art.Kind = Art.Dog;
-            for (int i = 0; i < 5; i++)
+        foreach (int kind in new[] { Art.Dog, Art.Cat })
+            using (var poses = new Bitmap(Art.W * 5, Art.H))
+            using (var canvas = Graphics.FromImage(poses))
             {
-                var dance = new Rhythm
+                canvas.Clear(Color.FromArgb(30, 31, 51));
+                b.art.Kind = kind;
+                for (int i = 0; i < 5; i++)
                 {
-                    Dancing = i == 2 || i == 3,
-                    Phase = i == 2 ? Math.PI / 2 : -Math.PI / 2,
-                };
-                using (var f = Graphics.FromImage(b.frame))
-                {
-                    f.Clear(Color.Transparent);
-                    b.art.Paint(f, 2, dance, i == 1, i != 1, i == 4 ? .2 : 10, false);
+                    var dance = new Rhythm
+                    {
+                        Dancing = i == 2 || i == 3,
+                        Phase = i == 2 ? Math.PI / 2 : -Math.PI / 2,
+                    };
+                    using (var f = Graphics.FromImage(b.frame))
+                    {
+                        f.Clear(Color.Transparent);
+                        b.art.Paint(f, 2, dance, i == 1, i != 1, i == 4 ? .2 : 10, false);
+                    }
+                    if (i == 2 || i == 3)
+                    {
+                        bool frontDown = b.frame.GetPixel(72, 150).A == 255;
+                        bool backDown = b.frame.GetPixel(123, 150).A == 255;
+                        if (frontDown != (i == 2) || backDown != (i == 3))
+                            throw new Exception(Art.Names[kind] + " paw alternation");
+                    }
+                    int baseY = i == 4 ? 118 : 132;
+                    if (b.frame.GetPixel(82, 110).A == 0 || b.frame.GetPixel(82, baseY).A == 0)
+                        throw new Exception(Art.Names[kind] + " body");
+                    canvas.DrawImageUnscaled(b.frame, i * Art.W, 0);
                 }
-                if (i == 2 || i == 3)
-                {
-                    bool frontDown = b.frame.GetPixel(72, 150).A == 255;
-                    bool backDown = b.frame.GetPixel(123, 150).A == 255;
-                    if (frontDown != (i == 2) || backDown != (i == 3))
-                        throw new Exception("Biscuit paw alternation");
-                }
-                int baseY = i == 4 ? 118 : 132;
-                if (b.frame.GetPixel(82, 110).A == 0 || b.frame.GetPixel(82, baseY).A == 0)
-                    throw new Exception("Biscuit body");
-                canvas.DrawImageUnscaled(b.frame, i * Art.W, 0);
+                poses.Save(Art.Names[kind].ToLowerInvariant() + ".png", ImageFormat.Png);
             }
-            poses.Save("biscuit.png", ImageFormat.Png);
-        }
         CheckRammy();
         EncounterTests.Preview(b.art);
         var r = new Rhythm();

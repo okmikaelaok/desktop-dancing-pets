@@ -54,99 +54,17 @@ partial class Art
         g.Restore(pose);
     }
 
-    static void Loaf(Graphics g)
-    {
-        using (var shape = new GraphicsPath())
-        {
-            shape.AddBezier(-57, -43, -57, -74, -40, -91, -15, -91);
-            shape.AddBezier(-15, -91, 25, -91, 57, -79, 57, -47);
-            shape.AddBezier(57, -47, 57, -17, 41, -12, 9, -11);
-            shape.AddBezier(9, -11, -34, -8, -57, -14, -57, -43);
-            shape.CloseFigure();
-            using (var edge = new Pen(Ink, 5))
-                g.DrawPath(edge, shape);
-            using (var light = new PathGradientBrush(shape))
-            {
-                light.CenterPoint = new PointF(-19, -64);
-                light.InterpolationColors = new ColorBlend
-                {
-                    Colors = new[] { Toast, Caramel, Color.FromArgb(255, 215, 157) },
-                    Positions = new[] { 0f, .35f, 1f },
-                };
-                g.FillPath(light, shape);
-            }
-            var clip = g.Save();
-            g.SetClip(shape, CombineMode.Intersect);
-            using (var bib = new GraphicsPath())
-            using (
-                var cream = new LinearGradientBrush(
-                    new Rectangle(-60, -62, 120, 56),
-                    Cream,
-                    BiscuitShade,
-                    78f
-                )
-            )
-            {
-                bib.AddBezier(-59, -60, -35, -49, 12, -45, 60, -52);
-                bib.AddLine(60, -52, 60, 0);
-                bib.AddLine(60, 0, -59, 0);
-                cream.Blend = new Blend
-                {
-                    Factors = new[] { 0f, .12f, 1f },
-                    Positions = new[] { 0f, .6f, 1f },
-                };
-                g.FillPath(cream, bib);
-            }
-            g.Restore(clip);
-        }
-    }
-
-    static void DogPaw(Graphics g, int x, bool near, double stride, bool dancing)
-    {
-        int lift = (int)(Math.Max(0, stride) * (dancing ? 13 : 5));
-        int slide = (int)(dancing ? Math.Max(0, stride) * (near ? -5 : 5) : stride * 5);
-        x += slide;
-        int y = (near ? -9 : -13) - lift;
-        Oval(g, Ink, x, y - 5, 10, 15);
-        Dome(g, x, y - 5, 8, 13, near ? Cream : Color.Bisque, BiscuitShade);
-        if (near)
-            Oval(g, Color.FromArgb(251, 236, 212), x, y - 13, 9, 8);
-        for (int i = -1; i <= 1; i += 2)
-            Pixel(g, BiscuitShade, x + i * 3 - 1, y + 3, 2, 4);
-    }
-
     void Biscuit(
         Graphics g,
         double t,
-        double phase,
-        bool walk,
-        bool left,
+        double stride,
         bool happy,
         bool held,
         bool dance,
-        double hop
+        double flop
     )
     {
-        if (!left)
-            g.ScaleTransform(-1, 1);
-        double stride = !held && (walk || dance) ? Math.Sin(phase) : 0;
         double lift = stride * stride;
-        double bob = dance ? 7 * lift : Math.Abs(stride) * 2;
-        double flop = dance ? 13 * Math.Sin(phase * 2 - .7) : 0;
-        g.TranslateTransform(0, (float)-hop);
-        DogPaw(g, -39, false, stride, dance);
-        DogPaw(g, 21, false, -stride, dance);
-        var body = g.Save();
-        g.TranslateTransform((float)(dance ? stride * 4 : 0), (float)(-bob + Math.Sin(t * 3) * .7));
-        if (dance)
-        {
-            g.TranslateTransform(0, -44);
-            g.RotateTransform((float)(-stride * 5));
-            g.TranslateTransform(0, 44);
-            g.ScaleTransform((float)(1.04 - .07 * lift), (float)(.94 + .10 * lift));
-        }
-        else
-            g.RotateTransform((float)stride);
         Curl(g, t, happy || dance);
         DogEar(g, -38, -80, -1, -flop);
         Loaf(g);
@@ -203,8 +121,5 @@ partial class Art
         if (Mog && !held && !happy)
             Sunglasses(g, 0, true);
         g.Restore(face);
-        g.Restore(body);
-        DogPaw(g, -10, true, -stride, dance);
-        DogPaw(g, 41, true, stride, dance);
     }
 }

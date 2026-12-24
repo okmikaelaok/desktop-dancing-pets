@@ -51,45 +51,11 @@ partial class Art
             Oval(g, Color.FromArgb(18 + i * 9, 27, 19, 64), 82, 153, width - i * 4, 5 - i);
     }
 
-    static void Tail(Graphics g, double phase, bool left, double bounce)
-    {
-        var pose = g.Save();
-        g.TranslateTransform(left ? 14 : -14, (float)(-18 - bounce));
-        g.ScaleTransform(left ? 1 : -1, 1);
-        g.RotateTransform((float)(11 * Math.Sin(phase)));
-        using (var path = new GraphicsPath())
-        {
-            path.AddBezier(0, 0, 20, 5, 30, -12, 22, -23);
-            using (var border = new Pen(Ink, 16))
-            using (var fluff = new Pen(Fur[1], 10))
-            {
-                border.StartCap = border.EndCap = fluff.StartCap = fluff.EndCap = LineCap.Round;
-                g.DrawPath(border, path);
-                g.DrawPath(fluff, path);
-            }
-        }
-        Oval(g, Cream, 22, -23, 5, 5);
-        Pixel(g, Shade[1], 20, -16, 10, 4);
-        Pixel(g, Shade[1], 9, -6, 4, 9);
-        g.Restore(pose);
-    }
-
     void Body(Graphics g)
     {
         Puff(g, 0, -24, 18, 15, Fur[Kind]);
         Oval(g, Color.FromArgb(72, 81, 39, 86), 0, -31, 17, 6);
-        if (Kind == 1)
-        {
-            Oval(g, Cream, 0, -21, 10, 10);
-            Plate(g, Teal, -15, -32, 30, 7, 2);
-            Pixel(g, Mint, -11, -30, 20, 2);
-            Oval(g, Ink, 0, -22, 8, 8);
-            Dome(g, 0, -22, 6, 6, Gold, Amber);
-            Pixel(g, Ink, -4, -22, 8, 2);
-            Pixel(g, Ink, -1, -21, 2, 4);
-            Pixel(g, Cream, -3, -26, 3, 2);
-        }
-        else if (Kind == 2)
+        if (Kind == 2)
         {
             Oval(g, Cream, 0, -20, 11, 9);
             for (int s = -1; s <= 1; s += 2)
