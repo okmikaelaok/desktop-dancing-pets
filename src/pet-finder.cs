@@ -1,0 +1,317 @@
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+class PetFinder
+{
+    delegate bool Callback(IntPtr window, IntPtr state);
+
+    [DllImport("user32.dll")]
+    static extern bool EnumWindows(Callback callback, IntPtr state);
+
+    [DllImport("user32.dll")]
+    static extern bool IsWindowVisible(IntPtr window);
+
+    [DllImport("user32.dll")]
+    static extern bool IsIconic(IntPtr window);
+
+    [DllImport("user32.dll")]
+    static extern int GetWindowThreadProcessId(IntPtr window, out int id);
+
+    [DllImport("user32.dll")]
+    static extern int GetWindowLong(IntPtr window, int index);
+
+    [DllImport("user32.dll")]
+    static extern bool GetWindowRect(IntPtr window, out Bounds rect);
+
+    [DllImport("dwmapi.dll")]
+    static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
+
+    struct Bounds
+    {
+        public int Left,
+            Top,
+            Right,
+            Bottom;
+    }
+
+    readonly Predicate<int> matches;
+
+    public PetFinder(Predicate<int> matches = null)
+    {
+        this.matches = matches ?? IsChat;
+    }
+
+    bool chatVisible;
+    Point? desktopSpot;
+
+    public void MarkDesktop(Point point)
+    {
+        Forget();
+        desktopSpot = point;
+        nextScan = 0;
+    }
+
+    IntPtr pinned;
+    Point offset;
+
+    public void Forget()
+    {
+        desktopSpot = null;
+        pinned = IntPtr.Zero;
+    }
+
+    public bool Mark(Point point)
+    {
+        Forget();
+        EnumWindows(
+            delegate(IntPtr h, IntPtr state)
+            {
+                Rectangle box = VisibleBounds(h);
+                if (!box.Contains(point))
+                    return true;
+                int id;
+                GetWindowThreadProcessId(h, out id);
+                if (!matches(id))
+                    return true;
+                pinned = h;
+                offset = new Point(point.X - box.X, point.Y - box.Y);
+                return false;
+            },
+            IntPtr.Zero
+        );
+        return pinned != IntPtr.Zero;
+    }
+
+    Rectangle Marked(Rectangle area)
+    {
+        if (chatVisible && desktopSpot.HasValue && area.Contains(desktopSpot.Value))
+        {
+            Point spot = desktopSpot.Value;
+            return new Rectangle(spot.X - 60, spot.Y - 60, 120, 120);
+        }
+        if (pinned == IntPtr.Zero)
+            return Rectangle.Empty;
+        Rectangle box = VisibleBounds(pinned);
+        if (box.IsEmpty)
+            return Rectangle.Empty;
+        int id;
+        GetWindowThreadProcessId(pinned, out id);
+        if (!matches(id))
+        {
+            Forget();
+            return Rectangle.Empty;
+        }
+        Point center = new Point(box.X + offset.X, box.Y + offset.Y);
+        return area.Contains(center) && box.Contains(center)
+            ? new Rectangle(center.X - 60, center.Y - 60, 120, 120)
+            : Rectangle.Empty;
+    }
+
+    IntPtr current;
+    double nextScan;
+
+    static bool IsChat(int id)
+    {
+        try
+        {
+            using (var process = Process.GetProcessById(id))
+                return string.Equals(
+                    process.ProcessName,
+                    "ChatGPT",
+                    StringComparison.OrdinalIgnoreCase
+                );
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            return false;
+        }
+    }
+
+    static Rectangle VisibleBounds(IntPtr h)
+    {
+        Bounds b;
+        int cloaked;
+        if (
+            !IsWindowVisible(h)
+            || IsIconic(h)
+            || !GetWindowRect(h, out b)
+            || (DwmGetWindowAttribute(h, 14, out cloaked, 4) == 0 && cloaked != 0)
+        )
+            return Rectangle.Empty;
+        return Rectangle.FromLTRB(b.Left, b.Top, b.Right, b.Bottom);
+    }
+
+    public static bool Compact(Rectangle box, int style)
+    {
+        return (style & 8) != 0
+            && box.Width >= 48
+            && box.Height >= 48
+            && box.Width <= 540
+            && box.Height <= 540
+            && box.Width < box.Height * 2.5
+            && box.Height < box.Width * 2.5;
+    }
+
+    public Rectangle Find(double time, Rectangle area)
+    {
+        if (current != IntPtr.Zero)
+        {
+            Rectangle box = VisibleBounds(current);
+            if (
+                time < nextScan
+                && Compact(box, GetWindowLong(current, -20))
+                && area.IntersectsWith(box)
+            )
+                return box;
+            current = IntPtr.Zero;
+            nextScan = 0;
+        }
+        if (time < nextScan)
+            return Marked(area);
+        nextScan = time + .75;
+        chatVisible = false;
+        Rectangle found = Rectangle.Empty;
+        EnumWindows(
+            delegate(IntPtr h, IntPtr state)
+            {
+                int style = GetWindowLong(h, -20);
+                if ((style & 8) == 0 && !desktopSpot.HasValue)
+                    return true;
+                Rectangle box = VisibleBounds(h);
+                if (box.IsEmpty || (!desktopSpot.HasValue && !Compact(box, style)))
+                    return true;
+                int id;
+                GetWindowThreadProcessId(h, out id);
+                if (!matches(id))
+                    return true;
+                chatVisible = true;
+                if (!Compact(box, style) || !area.IntersectsWith(box))
+                    return true;
+                current = h;
+                found = box;
+                return false;
+            },
+            IntPtr.Zero
+        );
+        return found.IsEmpty ? Marked(area) : found;
+    }
+}
+
+class Encounter
+{
+    double until,
+        cooldown;
+    bool approaching;
+    public bool Performing { get; private set; }
+    public bool Mog { get; private set; }
+    public PointF Target { get; private set; }
+    public bool Active
+    {
+        get { return approaching || Performing; }
+    }
+
+    public void Cancel()
+    {
+        Performing = approaching = false;
+        until = 0;
+    }
+
+    void Perform(double now)
+    {
+        Performing = true;
+        approaching = false;
+        Mog = !Mog;
+        until = now + 6;
+    }
+
+    public void VisitCursor(
+        Point cursor,
+        Rectangle area,
+        double x,
+        double y,
+        double scale,
+        double now
+    )
+    {
+        if (Performing)
+        {
+            if (now >= until)
+                Cancel();
+            return;
+        }
+        double side = cursor.X > area.Left + area.Width / 2 ? -1 : 1;
+        Target = new PointF(
+            (float)(cursor.X + side * 65 * scale),
+            (float)Math.Min(area.Bottom, Math.Max(area.Top + 135 * scale, cursor.Y + 60 * scale))
+        );
+        approaching = true;
+        if (Math.Abs(x - Target.X) < 4 && Math.Abs(y - Target.Y) < 4)
+            Perform(now);
+    }
+
+    public void Update(
+        Rectangle pet,
+        Rectangle area,
+        double x,
+        double y,
+        double scale,
+        double now,
+        bool idle,
+        bool dropped
+    )
+    {
+        if (pet.IsEmpty)
+        {
+            Cancel();
+            return;
+        }
+        double cx = pet.Left + pet.Width * .5,
+            cy = pet.Top + pet.Height * .5;
+        double radius = Math.Min(85, Math.Min(pet.Width, pet.Height) * .35);
+        double spacing = radius + 48 * scale;
+        bool standLeft = x < cx;
+        if (cx - spacing < area.Left + 50 * scale)
+            standLeft = false;
+        if (cx + spacing > area.Right - 50 * scale)
+            standLeft = true;
+        Target = new PointF(
+            (float)(cx + (standLeft ? -spacing : spacing)),
+            (float)Math.Min(area.Bottom, Math.Max(area.Top + 135 * scale, cy + 48 * scale))
+        );
+        double extra = dropped ? 50 * scale : 0;
+        bool touching =
+            Math.Abs(x - cx) <= spacing + extra
+            && Math.Abs(y - 50 * scale - cy) <= radius + 52 * scale + extra;
+        if (Performing)
+        {
+            if (
+                now >= until
+                || Math.Abs(x - Target.X) > spacing * 3
+                || Math.Abs(y - Target.Y) > spacing * 3
+            )
+            {
+                Cancel();
+                cooldown = now + 12;
+            }
+            return;
+        }
+        if (now < cooldown && !dropped)
+            return;
+        approaching = idle || touching;
+        if (approaching && (touching || (Math.Abs(x - Target.X) < 4 && Math.Abs(y - Target.Y) < 4)))
+        {
+            Perform(now);
+        }
+    }
+}

@@ -1,0 +1,209 @@
+using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Windows.Forms;
+
+partial class Buddy
+{
+    void CheckMenuDismissal()
+    {
+        var menu = ContextMenuStrip;
+        var away = new Point(-9999, -9999);
+        foreach (var parent in new[] { sizes, dockMenu })
+        {
+            menu.Show(new Point(200, 200));
+            if (!menu.Visible)
+                throw new Exception("Context menu did not open");
+            CheckMenu(away, 1, MouseButtons.None);
+            CheckMenu(away, 1.2, MouseButtons.None);
+            if (!menu.Visible)
+                throw new Exception("Menu closed during pointer travel");
+            parent.ShowDropDown();
+            var bounds = parent.DropDown.Bounds;
+            CheckMenu(new Point(bounds.Left + 10, bounds.Top + 10), 2, MouseButtons.None);
+            if (!parent.DropDown.Visible || !menu.Visible)
+                throw new Exception("Submenu closed early");
+            CheckMenu(away, 3, MouseButtons.None);
+            CheckMenu(away, 3.5, MouseButtons.None);
+            if (menu.Visible || parent.DropDown.Visible)
+                throw new Exception("Menu stuck open");
+        }
+        menu.Show(new Point(200, 200));
+        CheckMenu(away, 4, MouseButtons.Left);
+        if (menu.Visible)
+            throw new Exception("Outside click did not dismiss menu");
+        Point over = new Point((int)x, (int)y - 60);
+        Hover(over, 5);
+        Hover(over, 6);
+        if (panel.Visible)
+            throw new Exception("Hover panel reopened on dismissal");
+    }
+
+    void CheckVisits()
+    {
+        var area = new Rectangle(0, 0, 1920, 1080);
+        var pet = new Rectangle(1400, 920, 160, 160);
+        var pointer = new Point(370, 420);
+        stillSince = restUntil = 0;
+        x = 1330;
+        y = 1080;
+        left = false;
+        rhythm.Update(1, .03, .6);
+        for (int i = 0; i < 30 && !art.Duet; i++)
+        {
+            Travel(area, .03);
+            UpdateVisit(pet, pointer, area, 1 + i * .03, false);
+        }
+        if (!rhythm.Dancing || !art.Duet || !art.Mog || visited)
+            throw new Exception("Dancing contact");
+        UpdateVisit(pet, pointer, area, 9, false);
+        if (art.Duet || !returning)
+            throw new Exception("Resume travel");
+        x = 1000;
+        rhythm.Update(10, .03, 0);
+        UpdateVisit(pet, pointer, area, 23, false);
+        if (encounter.Active)
+            throw new Exception("Early visit");
+        UpdateVisit(pet, pointer, area, 24, false);
+        if (!visited || art.Duet)
+            throw new Exception("Approach cursor");
+        Go(encounter.Target.X, encounter.Target.Y, 3000);
+        UpdateVisit(pet, pointer, area, 26, false);
+        if (!art.Duet || art.Mog || !visited || rhythm.Dancing)
+            throw new Exception("Cursor dance in silence");
+        UpdateVisit(pet, pointer, area, 32, false);
+        if (visited || art.Duet || !returning)
+            throw new Exception("Cursor routine ends");
+        UpdateVisit(pet, pointer, area, 47, false);
+        if (visited || !encounter.Active)
+            throw new Exception("Alternate to pet");
+        Go(encounter.Target.X, encounter.Target.Y, 3000);
+        UpdateVisit(pet, pointer, area, 50, false);
+        if (!art.Duet || !art.Mog)
+            throw new Exception("Pet pose");
+        UpdateVisit(Rectangle.Empty, pointer, area, 51, false);
+        UpdateVisit(Rectangle.Empty, pointer, area, 66, false);
+        Go(encounter.Target.X, encounter.Target.Y, 3000);
+        UpdateVisit(Rectangle.Empty, pointer, area, 68, false);
+        if (!visited || !art.Duet)
+            throw new Exception("Cursor fallback");
+        last = new Point(-9999, -9999);
+        TickPet();
+        if (visited || art.Duet || encounter.Active)
+            throw new Exception("Cursor movement cancels visit");
+        Home();
+    }
+
+    static void RunTests()
+    {
+        using (var b = new Buddy(true))
+        {
+            EncounterTests.Run();
+            b.Show();
+            b.timer.Stop();
+            b.TickPet();
+            string report =
+                "Outputs " + b.audio.Count + " " + b.audio.Error + " bounds " + b.Bounds;
+            NativeRect rect;
+            GetWindowRect(b.Handle, out rect);
+            report +=
+                " actual "
+                + rect.l
+                + ","
+                + rect.t
+                + " "
+                + (rect.r - rect.l)
+                + "x"
+                + (rect.b - rect.t);
+            b.CheckVisits();
+            report += " dancing contact, idle pet and cursor visits passed";
+            double max = 0;
+            for (int k = 0; k < 65; k++)
+            {
+                double peak = b.audio.Peak(b.Now);
+                max = Math.Max(max, peak);
+                b.rhythm.Update(b.Now, .02, peak);
+                System.Threading.Thread.Sleep(20);
+            }
+            report += " peak " + max + " live dance=" + b.rhythm.Dancing;
+            using (var sheet = new Bitmap(Art.W * 4, Art.H))
+            using (var g = Graphics.FromImage(sheet))
+            {
+                g.Clear(Color.FromArgb(39, 40, 63));
+                for (int i = 0; i < 4; i++)
+                {
+                    for (int j = 0; j < 90; j++)
+                        b.rhythm.Update(
+                            i * 3 + j / 30.0,
+                            1.0 / 30,
+                            i == 2 && j % 15 != 0 ? .42 : 0
+                        );
+                    if (b.rhythm.Dancing != (i == 2))
+                        throw new Exception("Dance transition");
+                    b.art.Kind = i;
+                    using (var f = Graphics.FromImage(b.frame))
+                    {
+                        f.Clear(Color.Transparent);
+                        b.art.Paint(f, 2.26, b.rhythm, i == 1, true, i == 3 ? .3 : 3, false);
+                    }
+                    g.DrawImageUnscaled(b.frame, i * Art.W, 0);
+                }
+                sheet.Save("preview.png", ImageFormat.Png);
+            }
+            CheckRammy();
+            EncounterTests.Preview(b.art);
+            var r = new Rhythm();
+            r.Update(0, .03, .5);
+            if (!r.Dancing)
+                throw new Exception("Start");
+            r.Update(.03, .03, 0);
+            if (r.Dancing)
+                throw new Exception("Stop");
+            Point center = new Point((int)b.x, (int)b.y - 80);
+            b.Hover(center, 10);
+            b.Hover(center, 10.5);
+            if (!b.panel.Visible)
+                throw new Exception("Hover");
+            using (var menu = new Bitmap(b.panel.Width, b.panel.Height))
+            {
+                b.panel.DrawToBitmap(menu, b.panel.ClientRectangle);
+                menu.Save("menu.png", ImageFormat.Png);
+            }
+            foreach (Control c in b.panel.Controls)
+                if (c.Text == "Cheddar" || c.Text == "Small")
+                    ((Button)c).PerformClick();
+            if (b.art.Kind != 1 || b.scale != 1)
+                throw new Exception("Selection");
+            b.Hover(new Point(-9999, -9999), 20);
+            if (b.panel.Visible)
+                throw new Exception("Dismiss");
+            b.folder = System.IO.Path.Combine(
+                System.IO.Path.GetTempPath(),
+                Guid.NewGuid().ToString()
+            );
+            b.testing = false;
+            b.Sync();
+            b.art.Kind = 0;
+            b.scale = 2;
+            b.LoadPrefs();
+            if (b.art.Kind != 1 || b.scale != 1)
+                throw new Exception("Preferences");
+            b.CheckMovement();
+            b.CheckMenuDismissal();
+            System.IO.File.Delete(System.IO.Path.Combine(b.folder, "preferences.txt"));
+            System.IO.Directory.Delete(b.folder);
+            System.IO.File.WriteAllText(
+                "test.txt",
+                report
+                    + " mute reads="
+                    + b.audio.VolumeReads
+                    + " raw="
+                    + b.audio.RawPeak
+                    + " audible="
+                    + b.audio.AudiblePeak
+                    + " menu dismissal, movement, docking, encounter, instant, preferences and hover checks passed"
+            );
+            b.Close();
+        }
+    }
+}
