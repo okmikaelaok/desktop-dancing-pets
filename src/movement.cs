@@ -199,11 +199,7 @@ partial class Buddy
     {
         double speed = 48;
         if (rhythm.Dancing)
-        {
-            double lift = Math.Abs(Math.Sin(rhythm.Phase));
-            speed =
-                (46 + 58 * rhythm.Energy + 32 * rhythm.Pulse) * (.3 + 1.15 * lift) * rhythm.Pace;
-        }
+            speed = 46 + 40 * rhythm.Energy + 18 * rhythm.Pulse;
         else
             walking = true;
         x += (left ? -1 : 1) * dt * speed * scale;

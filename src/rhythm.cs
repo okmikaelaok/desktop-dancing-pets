@@ -10,17 +10,7 @@ class Rhythm
     public int Bpm { get; private set; }
     public string Style
     {
-        get
-        {
-            return Bpm == 0 ? "Finding beat"
-                : Bpm < 95 ? "Sway"
-                : Bpm < 140 ? "Groove"
-                : "Bounce";
-        }
-    }
-    public double Pace
-    {
-        get { return Bpm == 0 ? 1 : Math.Max(.64, Math.Min(1.45, Bpm / 120.0)); }
+        get { return Manual ? "Tapped" : "Groove"; }
     }
 
     struct Hit
@@ -32,6 +22,9 @@ class Rhythm
     readonly List<Hit> hits = new List<Hit>();
     double average,
         previous,
+        variation,
+        impulse,
+        lastAccent = -10,
         lastSound = -10,
         lastUpdate = -10,
         lastMatch = -10;
@@ -67,7 +60,7 @@ class Rhythm
         Manual = true;
         correction = 0;
         Phase = (Math.Round(Phase / Math.PI - .5) + .5) * Math.PI;
-        Pulse = 1;
+        impulse = 1;
     }
 
     public void Auto()
@@ -85,7 +78,8 @@ class Rhythm
     {
         hits.Clear();
         Bpm = candidate = confirmations = 0;
-        previous = average = Pulse = correction = 0;
+        previous = average = variation = impulse = Pulse = correction = 0;
+        lastAccent = -10;
         period = .51;
         lastMatch = lastSound = -10;
     }
@@ -113,15 +107,27 @@ class Rhythm
         correction -= adjust;
         double before = Phase;
         Phase += advance + adjust;
-        Pulse *= Math.Exp(-dt * 9);
-        if (Bpm > 0 && Math.Floor(before / Math.PI + .5) != Math.Floor(Phase / Math.PI + .5))
-            Pulse = 1;
+        if (Manual && Math.Floor(before / Math.PI + .5) != Math.Floor(Phase / Math.PI + .5))
+            impulse = 1;
         double drive = continuous && !audible ? .55 : Math.Min(1, Math.Sqrt(level) * 2);
         Energy += (drive - Energy) * (1 - Math.Exp(-dt * 10));
 
-        if (Manual)
-            return;
+        if (!Manual)
+            Listen(time, dt, level, audible);
+        Pulse += (impulse - Pulse) * (1 - Math.Exp(-dt * 14));
+        impulse *= Math.Exp(-dt * 11);
+    }
+
+    void Listen(double time, double dt, double level, bool audible)
+    {
         double rise = level - previous;
+        double noise = Math.Max(.004, Math.Max(average * .015, variation * 1.6));
+        if (audible && rise > noise && level >= average && time - lastAccent >= .175)
+        {
+            impulse = Math.Min(1, rise / (noise * 3));
+            lastAccent = time;
+        }
+        variation += (Math.Abs(rise) - variation) * (1 - Math.Exp(-dt * 2));
         double threshold = Math.Max(.004, average * (.02 + .10 * Math.Max(0, 1 - 2 * average)));
         if (audible && rise > threshold && level > average * .98)
         {
@@ -134,8 +140,6 @@ class Rhythm
                 hits.Add(new Hit { Time = time, Weight = strength });
                 if (hits.Count >= 4)
                     Estimate(time);
-                if (Bpm == 0)
-                    Pulse = Math.Max(Pulse, strength);
             }
         }
         average += (level - average) * (1 - Math.Exp(-dt * 3));

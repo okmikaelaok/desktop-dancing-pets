@@ -47,9 +47,41 @@ static class TempoTests
         return t;
     }
 
+    static void BeatAccents()
+    {
+        var r = new Rhythm();
+        for (int i = 0; i < 250; i++)
+            r.Update(i * .02, .02, i % 25 == 0 ? 1 : .91);
+        if (Math.Abs(r.Bpm - 120) > 2)
+            throw new Exception("Compressed beat train");
+        for (int i = 250; i < 260; i++)
+        {
+            r.Update(i * .02, .02, .91);
+            if (r.Pulse > .05)
+                throw new Exception("Accented a missing beat");
+        }
+        r.Update(5.2, .02, 1);
+        double first = r.Pulse;
+        r.Update(5.22, .02, .91);
+        if (first < .15 || first >= r.Pulse || r.Pulse > .6)
+            throw new Exception("Offbeat attack");
+        for (int i = 262; i < 300; i++)
+            r.Update(i * .02, .02, .91);
+        if (r.Pulse > .01)
+            throw new Exception("Accent release");
+        r.Tap(6);
+        r.Tap(6.5);
+        r.Tap(7);
+        for (int i = 1; i <= 26; i++)
+            r.Update(7 + i * .02, .02, .91);
+        if (r.Pulse < .15)
+            throw new Exception("Manual beat accent");
+    }
+
     public static Rhythm Run()
     {
         File.WriteAllText("tempo.txt", "");
+        BeatAccents();
         foreach (int bpm in new[] { 65, 80, 100, 120, 128, 150, 180 })
         {
             var r = new Rhythm();

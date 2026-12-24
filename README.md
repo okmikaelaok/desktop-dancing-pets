@@ -1,14 +1,14 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.5.0</strong> · In development</p>
+  <p><strong>v0.6.0</strong> · In development</p>
   <p>A Windows companion that dances to your music.</p>
   <p><a href="#features">Features</a> · <a href="#gallery">Gallery</a> · <a href="#install">Install</a> · <a href="#build--test">Build & Test</a> · <a href="LICENSE">License</a></p>
 </div>
 
 ## Features
 
-- Turn on **React to playback**. The pet starts moving immediately and estimates tempo from repeated peaks in the last six seconds of playback. Hover to see the estimate. Below 95 BPM it sways, from 95 to 139 it grooves, and at 140 or more it bounces higher.
+- Turn on **React to playback**. The pet starts moving immediately. Sudden rises in playback level lift its arms and give it a little hop. The estimated tempo guides the sway between hits. Hover to see the estimate.
 - Click **Tap tempo** at least three times to the beat to set the timing for this session. Choose **Auto** to resume detection. To dance through silence, enable **Dance all the time**.
 
 - Select **Free** and enable **Walk along the taskbar** to dance across the screen. Playback intensity and the bounce of each step control travel speed.
@@ -41,7 +41,7 @@ The app reads peak levels from active Windows playback devices. It never uses th
 
 ## Limitations
 
-Automatic tempo estimates cover 60 to 190 BPM. The Windows playback meter can flatten loud passages or combine multiple apps. Irregular beats can also produce a half-time or double-time estimate. While the menu says **Finding the beat**, your pet still reacts to volume.
+Automatic tempo estimates cover 60 to 190 BPM. The Windows playback meter can flatten loud passages or combine multiple apps. Irregular beats can also produce a half-time or double-time estimate. The meter measures overall loudness, so a kick can go undetected in a loud mix. Beat accents work even while the menu says **Finding the beat**.
 
 Detection uses the position and size of small, visible, always-on-top ChatGPT windows. Another floating panel can look like a pet. Pets inside a shared window need a marked spot. That spot may remain active while ChatGPT is visible even if the pet moves or hides. Mark it again after moving the pet.
 
