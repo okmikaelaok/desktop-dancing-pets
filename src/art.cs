@@ -49,7 +49,15 @@ partial class Art
     public bool Duet,
         Mog;
     public int Kind;
-    public static readonly string[] Names = { "Rammy", "Cheddar", "Mochi", "Clover", "Sunny" };
+    public static readonly string[] Names =
+    {
+        "Rammy",
+        "Cheddar",
+        "Mochi",
+        "Clover",
+        "Sunny",
+        "Biscuit",
+    };
     static readonly Color[] Fur =
     {
         Ink,
@@ -147,6 +155,20 @@ partial class Art
                 Pixel(g, Shade[Kind], s * 5 - 1, -5, 3, 3);
     }
 
+    static void Sunglasses(Graphics g, int eye, bool left)
+    {
+        Pixel(g, Ink, -26, eye - 5, 52, 4);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            int lens = side * 12;
+            Pixel(g, Ink, lens - 10, eye - 3, 20, 8);
+            Pixel(g, Ink, lens - 7, eye + 5, 14, 3);
+            for (int j = 0; j < 3; j++)
+                Pixel(g, Cyan, lens - 2 - j * 2, eye - 3 + j * 2, 4, 2);
+        }
+        Icon(g, Star, left ? -36 : 25, eye - 13, Gold);
+    }
+
     public void Paint(
         Graphics g,
         double t,
@@ -186,107 +208,105 @@ partial class Art
         g.TranslateTransform(82, 154);
         if (drifting)
             g.RotateTransform((float)tilt);
-        if (Kind == 1)
-            Tail(g, phase, left, bounce);
-        for (int i = 0; i < 2; i++)
-        {
-            int side = i * 2 - 1;
-            double step = walk || dance ? swing * side : 0;
-            Pixel(
-                g,
-                Ink,
-                -3 + side * 9,
-                (int)(-18 - bounce),
-                7,
-                (int)(11 + bounce - hop - (dance ? bounce * .5 : 0) - Math.Max(0, step) * 6)
-            );
-            int footY = (int)(-9 - hop - Math.Max(0, step) * 6 - (dance ? bounce * .5 : 0));
-            int footX = 10 * side + (int)(step * 4);
-            if (Kind == 4)
-                Talons(g, side, footX + side * 5, footY + (dance ? (int)(hop * .5) : 0));
-            else if (Kind != 0)
-                Puff(g, footX, footY, 9, 6, Kind == 3 ? Fur[Kind] : Cream);
-            else
-                Boot(g, side, step, hop, bounce, dance);
-        }
-        g.TranslateTransform((float)(sway * .5), (float)-bounce);
-        if (Kind == 0)
-            Battery(g, dance && Math.Abs(swing) > .6);
-        else if (Kind != 4)
-            Body(g);
-        var torso = g.Save();
-        g.TranslateTransform(
-            (float)(
-                sway * .55
-                + (left ? -1 : 1)
-                    * (
-                        Duet ? 4
-                        : walk ? 2
-                        : 0
-                    )
-            ),
-            (float)(-63 + 1.4 * Math.Sin(3 * t))
-        );
-        g.RotateTransform(
-            (float)(sway * 1.35 + (Duet ? (left ? -7 : 7) : 0) + (happy ? 7 * Math.Sin(10 * t) : 0))
-        );
-        if (Kind == 4)
-            Chicken(g, phase, happy, held || dance && swing > .5);
-        else if (Kind != 0)
-            Animal(g, t, phase, happy, dance, held);
+        if (Kind == Dog)
+            Biscuit(g, t, phase, walk, left, happy, held, dance, hop);
         else
-            Helmet(g, t, phase, happy, dance, held, left, walk, swing * swing);
-        if (Mog && !happy && !held)
         {
-            int eye =
-                Kind == 3 ? -10
-                : Kind == 4 ? -6
-                : 5;
-            Pixel(g, Ink, -26, eye - 5, 52, 4);
-            for (int side = -1; side <= 1; side += 2)
+            if (Kind == 1)
+                Tail(g, phase, left, bounce);
+            for (int i = 0; i < 2; i++)
             {
-                int lens = side * 12;
-                Pixel(g, Ink, lens - 10, eye - 3, 20, 8);
-                Pixel(g, Ink, lens - 7, eye + 5, 14, 3);
-                for (int j = 0; j < 3; j++)
-                    Pixel(g, Cyan, lens - 2 - j * 2, eye - 3 + j * 2, 4, 2);
+                int side = i * 2 - 1;
+                double step = walk || dance ? swing * side : 0;
+                Pixel(
+                    g,
+                    Ink,
+                    -3 + side * 9,
+                    (int)(-18 - bounce),
+                    7,
+                    (int)(11 + bounce - hop - (dance ? bounce * .5 : 0) - Math.Max(0, step) * 6)
+                );
+                int footY = (int)(-9 - hop - Math.Max(0, step) * 6 - (dance ? bounce * .5 : 0));
+                int footX = 10 * side + (int)(step * 4);
+                if (Kind == 4)
+                    Talons(g, side, footX + side * 5, footY + (dance ? (int)(hop * .5) : 0));
+                else if (Kind != 0)
+                    Puff(g, footX, footY, 9, 6, Kind == 3 ? Fur[Kind] : Cream);
+                else
+                    Boot(g, side, step, hop, bounce, dance);
             }
-            Icon(g, Star, left ? -36 : 25, eye - 13, Gold);
-        }
-        if (Kind != 4)
-            g.Restore(torso);
-        for (int i = 0; i < 2; i++)
-        {
-            int side = i * 2 - 1;
-            var saved = g.Save();
-            if (Kind == 4)
-                g.TranslateTransform(38 * side, 13);
-            else
-                g.TranslateTransform(17 * side, -29);
+            g.TranslateTransform((float)(sway * .5), (float)-bounce);
+            if (Kind == 0)
+                Battery(g, dance && Math.Abs(swing) > .6);
+            else if (Kind != 4)
+                Body(g);
+            var torso = g.Save();
+            g.TranslateTransform(
+                (float)(
+                    sway * .55
+                    + (left ? -1 : 1)
+                        * (
+                            Duet ? 4
+                            : walk ? 2
+                            : 0
+                        )
+                ),
+                (float)(-63 + 1.4 * Math.Sin(3 * t))
+            );
             g.RotateTransform(
                 (float)(
-                    -side
-                    * (
-                        drifting ? 80 + side * tilt * 2
-                        : held ? 100
-                        : happy ? 82 + 22 * Math.Sin(16 * t)
-                        : Mog ? (left == (side < 0) ? 105 : 26)
-                        : dance ? 66 + side * swing * 48
-                        : walk ? 20 + side * swing * 24
-                        : 5 + 4 * Math.Sin(t * 3)
-                    )
+                    sway * 1.35 + (Duet ? (left ? -7 : 7) : 0) + (happy ? 7 * Math.Sin(10 * t) : 0)
                 )
             );
             if (Kind == 4)
-                Wing(g, side);
+                Chicken(g, phase, happy, held || dance && swing > .5);
             else if (Kind != 0)
-                Puff(g, side * 4, 5, 6, 9, Fur[Kind]);
+                Animal(g, t, phase, happy, dance, held);
             else
-                Glove(g, side);
-            g.Restore(saved);
+                Helmet(g, t, phase, happy, dance, held, left, walk, swing * swing);
+            if (Mog && !happy && !held)
+            {
+                int eye =
+                    Kind == 3 ? -10
+                    : Kind == 4 ? -6
+                    : 5;
+                Sunglasses(g, eye, left);
+            }
+            if (Kind != 4)
+                g.Restore(torso);
+            for (int i = 0; i < 2; i++)
+            {
+                int side = i * 2 - 1;
+                var saved = g.Save();
+                if (Kind == 4)
+                    g.TranslateTransform(38 * side, 13);
+                else
+                    g.TranslateTransform(17 * side, -29);
+                g.RotateTransform(
+                    (float)(
+                        -side
+                        * (
+                            drifting ? 80 + side * tilt * 2
+                            : held ? 100
+                            : happy ? 82 + 22 * Math.Sin(16 * t)
+                            : Mog ? (left == (side < 0) ? 105 : 26)
+                            : dance ? 66 + side * swing * 48
+                            : walk ? 20 + side * swing * 24
+                            : 5 + 4 * Math.Sin(t * 3)
+                        )
+                    )
+                );
+                if (Kind == 4)
+                    Wing(g, side);
+                else if (Kind != 0)
+                    Puff(g, side * 4, 5, 6, 9, Fur[Kind]);
+                else
+                    Glove(g, side);
+                g.Restore(saved);
+            }
+            if (Kind == 4)
+                g.Restore(torso);
         }
-        if (Kind == 4)
-            g.Restore(torso);
         g.ResetTransform();
         if (happy || dance)
             for (int i = 0; i < 3; i++)
@@ -298,9 +318,14 @@ partial class Art
                         : i == 1 ? 128
                         : 100
                     ) + (int)(6 * Math.Sin(q * 6));
-                if (Kind == 4 && i < 2)
+                if ((Kind == 4 || Kind == Dog) && i < 2)
                     x = i == 0 ? 8 : 141;
-                int y = (i == 2 ? 44 : 78) - (int)(q * 41);
+                int y =
+                    (
+                        i == 2 ? 44
+                        : Kind == Dog ? 61
+                        : 78
+                    ) - (int)(q * 41);
                 Icon(
                     g,
                     i == 2 ? Star

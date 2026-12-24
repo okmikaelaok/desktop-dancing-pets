@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v0.8.0</strong> · In development</p>
+  <p><strong>v0.9.0</strong> · In development</p>
   <p>A Windows companion that dances to your music.</p>
   <p><a href="#features">Features</a> · <a href="#gallery">Gallery</a> · <a href="#install">Install</a> · <a href="#build--test">Build & Test</a> · <a href="LICENSE">License</a></p>
 </div>
@@ -20,19 +20,21 @@
 
 ## Gallery
 
-![Rammy, Cheddar, Mochi, Clover and Sunny](docs/images/v0.8.0/pets.png)
+![Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit](docs/images/v0.9.0/pets.png)
 
-![Pet selection and docking controls](docs/images/v0.8.0/menu.png)
+![Biscuit walking, dancing and reacting to clicks](docs/images/v0.9.0/biscuit.png)
+
+![Pet selection and docking controls](docs/images/v0.9.0/menu.png)
 
 ![Rammy at rest, dancing, getting hearts and posing in sunglasses](docs/images/v0.8.0/rammy-poses.png)
 
-![Five pets in sunglasses](docs/images/v0.8.0/dance-off.png)
+![Six pets in sunglasses](docs/images/v0.9.0/dance-off.png)
 
 ## Install
 
 Run `./scripts/build.ps1` from the project root in PowerShell, then open `bin/desktop-dancing-pets.exe`. The optional `/bottom-right` argument saves a meeting spot 100 pixels from the right and 75 pixels above the primary work area bottom.
 
-Move your pointer onto the pet and hover for 0.4 seconds to open settings. The menu stays closed when the pet approaches the pointer. Choose Rammy the robot, Cheddar the cat, Mochi the bunny, Clover the frog or Sunny the chicken. Choices are saved in %LOCALAPPDATA%\desktop-dancing-pets\preferences.txt. Pets without a saved position start above the taskbar on the monitor containing your pointer.
+Move your pointer onto the pet and hover for 0.4 seconds to open settings. The menu stays closed when the pet approaches the pointer. Choose Rammy the robot, Cheddar the cat, Mochi the bunny, Clover the frog, Sunny the chicken or Biscuit the dog. Choices are saved in %LOCALAPPDATA%\desktop-dancing-pets\preferences.txt. Pets without a saved position start above the taskbar on the monitor containing your pointer.
 
 - Click to get heart eyes and a hop. Drag to move your pet between monitors. With **Walk along the taskbar** on, the pet waits half a second after release, sways gently down and slows before landing. Turn walking off to save the drop position and return there after visits.
 - Right-click the robot or its notification area icon to change size, turn off visits or walking, toggle audio response, try continuous dancing, or quit. Move the pointer outside the menu and its submenus for 0.4 seconds to dismiss them.

@@ -77,22 +77,22 @@ class PetMenu : Form
         for (int i = 0; i < pets.Length; i++)
         {
             int k = i;
-            var b = pets[i] = Add(Art.Names[i], 14 + i * 58, 44, 56, 92);
-            b.TextImageRelation = TextImageRelation.ImageAboveText;
-            b.Font = new Font(Font.FontFamily, 8);
+            var b = pets[i] = Add(Art.Names[i], 14 + i % 3 * 98, 42 + i / 3 * 50, 94, 48);
+            b.TextImageRelation = TextImageRelation.ImageBeforeText;
+            b.Font = new Font(Font.FontFamily, 8.5f);
             art.Kind = i;
             using (var f = new Bitmap(Art.W, Art.H))
             {
                 using (var g = Graphics.FromImage(f))
                     art.Paint(g, 2, new Rhythm(), false, false, 10, false);
-                b.Image = new Bitmap(50, 50);
+                b.Image = new Bitmap(32, 32);
                 using (var g = Graphics.FromImage(b.Image))
                 {
                     g.InterpolationMode = InterpolationMode.NearestNeighbor;
                     g.DrawImage(
                         f,
-                        new Rectangle(0, 0, 50, 50),
-                        new Rectangle(21, 36, 122, 122),
+                        new Rectangle(0, 0, 32, 32),
+                        new Rectangle(18, 30, 128, 128),
                         GraphicsUnit.Pixel
                     );
                 }
