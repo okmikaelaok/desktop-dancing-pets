@@ -6,3 +6,4 @@ obj/
 *.pdb
 *.user
 /artifacts/
+/docs/old-images/

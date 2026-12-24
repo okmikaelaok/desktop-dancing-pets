@@ -18,36 +18,23 @@
 
 ## Gallery
 
-**Sunny’s two dance moves**
+**Pet settings**
 
-Sunny waddles across the taskbar and bounces on both feet in place. Dock Sunny or turn off **Walk along the taskbar** to see the bounce.
+Choose a pet, size and dock position. Try docking Sunny to see the duck bounce on both feet.
 
-<a href="docs/images/v0.11.0/sunny.png"><img src="docs/images/v0.11.0/sunny.png" width="656" alt="Sunny resting, bouncing, getting heart eyes and flapping both wings"></a>
+<a href="docs/images/v0.11.0/menu.png"><img src="docs/images/v0.11.0/menu.png" width="316" alt="Pet settings with six companions, three sizes, docking controls and five behavior switches"></a>
+
+**Rammy** lights up his headphones and swings his antenna as he dances.
+
+<a href="docs/images/v0.11.0/rammy-poses.png"><img src="docs/images/v0.11.0/rammy-poses.png" width="656" alt="Rammy at rest, dancing, getting heart eyes and posing in sunglasses"></a>
+
+**Biscuit** wags his curled tail and lifts alternating paws.
+
+<a href="docs/images/v0.11.0/biscuit.png"><img src="docs/images/v0.11.0/biscuit.png" width="820" alt="Biscuit walking, dancing on all fours and reacting to a click"></a>
 
 **The sunglasses showdown**
 
 <a href="docs/images/v0.11.0/dance-off.png"><img src="docs/images/v0.11.0/dance-off.png" width="900" alt="All six pets wearing sunglasses during a dance-off"></a>
-
-<details>
-<summary>See the settings panel and more pet poses</summary>
-
-**Choose a pet, size and dock position**
-
-<a href="docs/images/v0.11.0/menu.png"><img src="docs/images/v0.11.0/menu.png" width="316" alt="Pet settings with six companions, three sizes, docking controls and five behavior switches"></a>
-
-**Rammy**
-
-![Rammy at rest, dancing, getting heart eyes and posing in sunglasses](docs/images/v0.8.0/rammy-poses.png)
-
-**Cheddar**
-
-![Cheddar walking, dancing and showing off a tiny cat smile](docs/images/v0.10.0/cheddar.png)
-
-**Biscuit**
-
-![Biscuit lifting alternating paws and reacting to a click](docs/images/v0.9.0/biscuit.png)
-
-</details>
 
 ## Installation Steps
 
@@ -85,7 +72,7 @@ Once the app detects the overlay, live tracking takes priority over saved deskto
 | [`src/`](src/) | Windows app, pet artwork, animation, audio detection and settings |
 | [`tests/`](tests/) | Checks for pet poses, movement, visits, menus and preferences |
 | [`assets/`](assets/) | Rammy’s portrait |
-| [`docs/`](docs/) | [Concept and future ideas](docs/concept-idea.md) and [versioned screenshots](docs/images/) |
+| [`docs/`](docs/) | [Concept and future ideas](docs/concept-idea.md) and [current screenshots](docs/images/) |
 | [`scripts/`](scripts/) | PowerShell commands for building, formatting and testing |
 | `bin/` | Local executable |
 | `artifacts/` | Local test reports and rendered previews |
