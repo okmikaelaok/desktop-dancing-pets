@@ -4,7 +4,7 @@
   <p><strong>v0.12.0</strong> · In Development</p>
   <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
   <p><a href="#installation-steps">Install</a> | <a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#build--test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
-  <a href="docs/images/v0.11.0/pets.png"><img src="docs/images/v0.11.0/pets.png" width="900" alt="Rammy the robot, Cheddar the tabby, Mochi the bunny, Clover the frog, Sunny the duck and Biscuit the dog"></a>
+  <a href="docs/images/v0.12.0/pets.png"><img src="docs/images/v0.12.0/pets.png" width="900" alt="Rammy the robot, Cheddar the tabby, Mochi the bunny, Clover the frog, Sunny the duck and Biscuit the dog"></a>
   <p><em>From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.</em></p>
 </div>
 
@@ -26,15 +26,15 @@ Choose a pet, size and dock position. Select **ⓘ** beside **X** to see the app
 
 **Rammy** lights up his headphones and swings his antenna as he dances.
 
-<a href="docs/images/v0.11.0/rammy-poses.png"><img src="docs/images/v0.11.0/rammy-poses.png" width="656" alt="Rammy at rest, dancing, getting heart eyes and posing in sunglasses"></a>
+<a href="docs/images/v0.12.0/rammy-poses.png"><img src="docs/images/v0.12.0/rammy-poses.png" width="656" alt="Rammy at rest, dancing, getting heart eyes and posing in sunglasses"></a>
 
 **Biscuit** wags his curled tail and lifts alternating paws.
 
-<a href="docs/images/v0.11.0/biscuit.png"><img src="docs/images/v0.11.0/biscuit.png" width="820" alt="Biscuit walking, dancing on all fours and reacting to a click"></a>
+<a href="docs/images/v0.12.0/biscuit.png"><img src="docs/images/v0.12.0/biscuit.png" width="820" alt="Biscuit walking, dancing on all fours and reacting to a click"></a>
 
 **The sunglasses showdown**
 
-<a href="docs/images/v0.11.0/dance-off.png"><img src="docs/images/v0.11.0/dance-off.png" width="900" alt="All six pets wearing sunglasses during a dance-off"></a>
+<a href="docs/images/v0.12.0/dance-off.png"><img src="docs/images/v0.12.0/dance-off.png" width="900" alt="All six pets wearing sunglasses during a dance-off"></a>
 
 ## Installation Steps
 

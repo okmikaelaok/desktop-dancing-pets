@@ -4,7 +4,7 @@
 
 A tiny companion for people who play music while they work. The same pet can dance across the taskbar during a favorite song and settle into a corner when the screen belongs to a movie, a call, or a deadline.
 
-![Pet choices and docking controls](images/v0.10.0/menu.png)
+![Pet choices and docking controls](images/v0.12.0/menu.png)
 
 ## Two ways to share the screen
 
