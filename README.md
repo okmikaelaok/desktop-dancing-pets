@@ -3,7 +3,10 @@
   <h1>Desktop Dancing Pets</h1>
   <p><strong>v0.12.0</strong> · In Development</p>
   <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
-  <p><strong><a href="#installation-steps">Get started on Windows</a></strong> · <a href="https://github.com/okmikaelaok/desktop-dancing-pets/releases">GitHub Releases</a></p>
+  <p>
+    <a href="https://desktopdancingpets.com/"><img src="assets/play-demo.svg" alt="Play the live demo at desktopdancingpets.com" height="56"></a>
+    <a href="https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest"><img src="assets/download-windows.svg" alt="Download for Windows" height="56"></a>
+  </p>
   <p><a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#installation-steps">Install</a> | <a href="#build-and-test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
   <a href="https://www.youtube.com/watch?v=ysPPUYkbYHo"><img src="docs/images/v0.12.0/cover-playbtn.png" width="900" alt="Watch the Desktop Dancing Pets demo on YouTube"></a>
   <p><em>Sunny spotted a rival outside the bakery. Drag Sunny over to the ChatGPT pet for a dance-off.</em></p>
@@ -45,11 +48,11 @@ From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.
 
 ## Installation Steps
 
-The portable ZIP runs on **64-bit Windows** without an installer or PowerShell.
+**Try it in your browser.** Visit [desktopdancingpets.com](https://desktopdancingpets.com/) and click **Play music** to get all six pets dancing. Drag them around or paint a new home for them. The demo plays its own tune and works without Windows or a download.
 
-**No download yet?** If [GitHub Releases](https://github.com/okmikaelaok/desktop-dancing-pets/releases) is empty, the first portable ZIP hasn't been published yet. You can wait for the release or [build from source](#build-from-source). The **Code → Download ZIP** option contains the source files and requires a build.
+**Dance to your own music.** The desktop app runs on **64-bit Windows** without an installer or PowerShell.
 
-1. On the [Releases page](https://github.com/okmikaelaok/desktop-dancing-pets/releases), open **Assets** under the latest release. Download the file named like `Desktop-Dancing-Pets-v0.12.0.zip`. The version number may differ.
+1. Open the [latest release](https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest). Under **Assets**, download the ZIP named like `Desktop-Dancing-Pets-v0.12.0.zip`. The version number may differ. The **Source code** archives are for developers.
 2. Open your **Downloads** folder or the folder where you saved the ZIP. Right-click the ZIP and choose **Extract All**.
 3. Open the extracted folder and double-click **Desktop Dancing Pets.exe**. Windows may hide the `.exe` ending.
 4. On first launch, look just above the taskbar on the screen with your pointer. Hover over your pet, pick a companion and turn on **React to playback**.
@@ -87,8 +90,9 @@ Once the app detects the overlay, live tracking takes priority over saved deskto
 | Folder | What’s inside |
 | --- | --- |
 | [`src/`](src/) | Windows app, pet artwork, animation, audio detection and settings |
+| [`site/`](site/) | Interactive browser demo for [desktopdancingpets.com](https://desktopdancingpets.com/) |
 | [`tests/`](tests/) | Checks for pet poses, movement, visits, menus and preferences |
-| [`assets/`](assets/) | Rammy’s portrait |
+| [`assets/`](assets/) | Rammy’s portrait and README buttons |
 | [`docs/`](docs/) | [Concept and future ideas](docs/concept-idea.md) and [current screenshots](docs/images/) |
 | [`scripts/`](scripts/) | PowerShell scripts for building, packaging, formatting and testing |
 | `bin/` | Development build (`desktop-dancing-pets.exe`) |

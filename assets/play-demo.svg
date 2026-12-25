@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="60" viewBox="0 0 222 60">
+  <title>Play live demo</title>
+  <g stroke="#191638" stroke-width="3">
+    <rect x="2" y="7" width="218" height="51" rx="25" fill="#f39c36"/>
+    <rect x="2" y="2" width="218" height="51" rx="25" fill="#ffdf55"/>
+    <path d="M12 17Q18 8 29 8H192" stroke="#fff" stroke-opacity=".65" stroke-linecap="round" fill="none"/>
+    <circle cx="30" cy="28" r="15" fill="#fffdf3" stroke-width="2.5"/>
+  </g>
+  <g fill="#191638">
+    <path d="M26 20L38 28L26 36Z"/>
+    <text x="54" y="34" font-family="Trebuchet MS,Arial,sans-serif" font-weight="bold" font-size="18">Play live demo</text>
+    <path transform="translate(191 19)" d="M4 1l10-2v14h-3V4L7 5v10H4zM0 13h6v5H0zM8 11h6v5H8z"/>
+  </g>
+</svg>

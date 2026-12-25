@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292" height="60" viewBox="0 0 292 60">
+  <title>Download for Windows</title>
+  <g stroke="#191638" stroke-width="3">
+    <rect x="2" y="7" width="288" height="51" rx="25" fill="#47aaa8"/>
+    <rect x="2" y="2" width="288" height="51" rx="25" fill="#8af1de"/>
+    <path d="M12 17Q18 8 29 8H262" stroke="#fff" stroke-opacity=".65" stroke-linecap="round" fill="none"/>
+    <circle cx="30" cy="28" r="15" fill="#fffdf3" stroke-width="2.5"/>
+  </g>
+  <g fill="#191638">
+    <path d="M28 18h4v9h5l-7 7-7-7h5zM22 35h16v3H22z"/>
+    <text x="54" y="34" font-family="Trebuchet MS,Arial,sans-serif" font-weight="bold" font-size="18">Download for Windows</text>
+    <path transform="translate(261 19)" d="M0 5h4V1h3v4h4v3H7v4H4V8H0zM10 15h3v-3h2v3h3v2h-3v3h-2v-3h-3z"/>
+  </g>
+</svg>
