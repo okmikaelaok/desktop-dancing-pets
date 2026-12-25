@@ -14,7 +14,7 @@ try {
     $exe = Get-Item -LiteralPath "$output/$name"
     $version = $exe.VersionInfo.ProductVersion
     $zip = "artifacts/Desktop-Dancing-Pets-v$version.zip"
-    $files = @($exe.FullName, 'LICENSE', 'THIRD_PARTY_NOTICES.md')
+    $files = @($exe.FullName, 'docs/README.txt', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
     Compress-Archive -LiteralPath $files -DestinationPath $zip -Force
     Get-Item -LiteralPath $zip
   }
