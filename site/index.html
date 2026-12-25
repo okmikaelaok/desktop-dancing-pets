@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Desktop Dancing Pets [DEMO]</title>
+  <meta
+    name="description"
+    content="Play with six dancing pets in your browser. Draw their world, start a rave and download Desktop Dancing Pets for Windows."
+  />
+  <link rel="canonical" href="https://desktopdancingpets.com/" />
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <main id="paint">
+      <header>
+        <span>🎨 &nbsp;Desktop Dancing Pets [DEMO]</span>
+        <div>
+          <button id="min" title="Minimize">_</button
+          ><button id="max" title="Maximize">□</button
+          ><button id="close" title="Close paint">×</button>
+        </div>
+      </header>
+      <nav>
+        <button id="reset">Reset</button><button id="undo">Undo</button
+        ><button id="family">Pets</button
+        ><button id="video" aria-haspopup="dialog">Video</button
+        ><a href="https://github.com/okmikaelaok/desktop-dancing-pets">GitHub</a
+        ><button id="help">Help</button>
+        <button id="about" aria-haspopup="dialog">About</button>
+      </nav>
+      <section>
+        <aside id="tools"></aside>
+        <div class="workspace">
+          <div id="paper">
+            <div class="title">
+              <img
+                src="cover.png"
+                alt="Desktop Dancing Pets"
+                draggable="false"
+              />
+            </div>
+            <p>Six little pets that dance to your music.</p>
+            <svg
+              viewBox="0 0 1100 360"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <filter id="wiggle">
+                  <feTurbulence
+                    baseFrequency=".025"
+                    numOctaves="3"
+                    result="n"
+                  />
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="4" />
+                </filter>
+                <g id="flower" stroke-width="2.7">
+                  <path d="M0 0v22l-9-9M0 19l9-10" stroke="#44af35" />
+                  <path
+                    fill="#ff86bd"
+                    d="M-5-3Q-7-15 0-9Q8-15 6-4Q17 2 6 4Q4 14 0 7Q-8 13-6 4Q-17 1-5-3"
+                  />
+                  <circle fill="#ffdb33" r="4" />
+                </g>
+                <path
+                  id="cloud"
+                  d="M0 35Q-5 12 23 14Q40-14 61 10Q89 4 91 23Q119 28 102 40Q42 47 0 35Z"
+                  fill="white"
+                  stroke="#5aa9f6"
+                  stroke-width="4"
+                />
+              </defs>
+              <g
+                filter="url(#wiggle)"
+                stroke="#101016"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              >
+                <use href="#cloud" x="315" y="46" />
+                <use href="#cloud" x="713" y="5" />
+                <g transform="translate(978 63)">
+                  <path
+                    stroke="#ffab00"
+                    d="M0-43V-59M32-32l10-11M44 0h17M33 31l11 12M0 44v16M-32 31l-11 11M-44 0h-16M-32-31l-11-12"
+                  />
+                  <circle r="35" fill="#ffe643" />
+                  <path d="M-11-6v4M10-6v4M-10 9q10 12 20-1" stroke-width="4" />
+                </g>
+                <path
+                  d="M-10 280Q160 259 411 278T1110 269V370H-10Z"
+                  fill="#dcf8af"
+                  stroke="#64b845"
+                />
+                <path d="M44 114L240 110L257 275L38 278Z" fill="#ff8831" />
+                <path d="M20 118L39 66L238 62L269 115Z" fill="#c685e8" />
+                <text
+                  x="54"
+                  y="104"
+                  fill="#111"
+                  stroke-width="1"
+                  font-family="Comic Sans MS,cursive"
+                  font-weight="bold"
+                  font-size="40"
+                >
+                  BAKERY
+                </text>
+                <path d="M162 273L165 175L225 174L229 274" fill="#ad694b" />
+                <circle cx="179" cy="228" r="3" />
+                <path
+                  d="M64 161h67v55H64ZM98 161v54M64 190h67"
+                  fill="#98eaff"
+                />
+                <path
+                  d="M412 240Q432 167 551 181Q695 171 706 255Q739 333 565 329Q370 343 412 240Z"
+                  fill="#28bdf6"
+                />
+                <path
+                  stroke="white"
+                  d="M447 258q10 5 26 0M603 308h28M639 218h20M475 301h14"
+                />
+                <path
+                  stroke="#60b038"
+                  d="M445 194l-16-30m17 27 3-33m221 45 16-22m-14 21 27-9M302 311l-9-16m9 15 9-14M733 297l-7-14m9 14 11-11"
+                />
+                <ellipse
+                  cx="929"
+                  cy="312"
+                  rx="147"
+                  ry="10"
+                  fill="#b9df88"
+                  stroke="none"
+                />
+                <g fill="#c58051">
+                  <path
+                    d="M799 309V159Q799 133 819 123L846 110Q859 105 859 126V257L820 276V309Z"
+                  />
+                  <path d="M1035 244H1054V291H1035Z" />
+                  <path
+                    d="M800 258H1028L1061 231V255L1028 282H1022V311H1002V282H800Z"
+                  />
+                </g>
+                <path
+                  d="M813 232L848 193Q853 187 865 187H1051Q1065 187 1065 201V229Q1065 235 1058 240L1028 264H820Q810 264 810 253V242Z"
+                  fill="#2cb967"
+                />
+                <path
+                  d="M812 241Q813 231 827 231H1018Q1027 231 1035 224L1063 199"
+                  stroke-width="4"
+                />
+                <path d="M1029 230V262" stroke-width="4" />
+                <path
+                  d="M818 215Q812 200 836 176Q842 170 856 173L892 179Q904 181 896 194L873 218Q868 225 856 222Z"
+                  fill="#fffdf3"
+                />
+                <path
+                  d="M830 210L864 216L880 201"
+                  stroke="#cbc5ef"
+                  stroke-width="4"
+                />
+                <path
+                  d="M769 162h18l-16 20h19m-39-56h26l-27 27h28"
+                  stroke-width="4"
+                />
+                <use href="#flower" x="25" y="315" />
+                <use href="#flower" x="356" y="271" />
+                <use href="#flower" x="702" y="318" />
+                <use href="#flower" x="1077" y="278" />
+              </g>
+            </svg>
+            <canvas></canvas>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div id="colors"></div>
+        <button id="dance">▶ Play music</button
+        ><a
+          id="download"
+          href="https://github.com/okmikaelaok/desktop-dancing-pets/releases/download/v0.12.0/Desktop-Dancing-Pets-v0.12.0.zip"
+          >⬇ Download for Windows</a
+        >
+      </footer>
+      <div class="status">
+        <span id="hint">Drag a pet or click for hearts!</span
+        ><button id="extension">Browser extension · Planned</button>
+      </div>
+    </main>
+    <button id="restore" hidden>🎨 Open Desktop Dancing Pets</button>
+    <template id="video-content">
+      <iframe
+        title="Desktop Dancing Pets demo on YouTube"
+        src="https://www.youtube-nocookie.com/embed/ysPPUYkbYHo"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+      ></iframe>
+      <a
+        class="youtube-button"
+        href="https://www.youtube.com/watch?v=ysPPUYkbYHo"
+        target="_blank"
+        rel="noopener"
+        >Watch on YouTube</a
+      >
+    </template>
+    <template id="about-content">
+      <div>
+        Click <strong>Play music</strong> to start the demo. All six pets will
+        start dancing! Click a pet to give it some love or drag it anywhere on
+        the canvas.
+      </div>
+      <div>
+        <strong>Undo</strong> takes back your last stroke.
+        <strong>Reset</strong> clears all your drawings and restores the
+        original picture. Your pets stay right where you put them :D
+      </div>
+      <div>
+        This is a browser demo. Made by
+        <a href="https://github.com/okmikaelaok" target="_blank" rel="noopener"
+          >okmikaelaok</a
+        >.
+      </div>
+    </template>
+    <dialog aria-labelledby="dialog-title">
+      <header>
+        <span id="dialog-title">Desktop Dancing Pets</span
+        ><button id="dismiss" aria-label="Close">×</button>
+      </header>
+      <article></article>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
