@@ -4,8 +4,8 @@
   <p><strong>v0.12.0</strong> · In Development</p>
   <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
   <p><a href="#installation-steps">Install</a> | <a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#build--test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
-  <a href="docs/images/v0.12.0/pets.png"><img src="docs/images/v0.12.0/pets.png" width="900" alt="Rammy the robot, Cheddar the tabby, Mochi the bunny, Clover the frog, Sunny the duck and Biscuit the dog"></a>
-  <p><em>From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.</em></p>
+  <a href="docs/images/v0.12.0/cover.png"><img src="docs/images/v0.12.0/cover.png" width="900" alt="Sunny dances on a pond while a ChatGPT pet waits outside a bakery on a hand-drawn Windows desktop."></a>
+  <p><em>Sunny spotted a rival outside the bakery. Drag Sunny over to the ChatGPT pet for a dance-off.</em></p>
 </div>
 
 ## Features
@@ -18,11 +18,17 @@
 
 ## Gallery
 
-**Pet settings**
+**Dancing Pet Menu Settings**
 
-Choose a pet, size and dock position. Select **ⓘ** beside **X** to see the app version and links to okmikaelaok on GitHub, the project repository and the GNU GPLv3 license.
+Hover your pet to open the menu. Choose a pet, size and dock position.
 
 <a href="docs/images/v0.12.0/menu.png"><img src="docs/images/v0.12.0/menu.png" width="316" alt="Pet settings with six companions, three sizes, docking controls and five behavior switches"></a>
+
+**Family portrait**
+
+From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.
+
+<a href="docs/images/v0.12.0/pets.png"><img src="docs/images/v0.12.0/pets.png" width="900" alt="Rammy the robot, Cheddar the tabby, Mochi the bunny, Clover the frog, Sunny the duck and Biscuit the dog"></a>
 
 **Rammy** lights up his headphones and swings his antenna as he dances.
 
