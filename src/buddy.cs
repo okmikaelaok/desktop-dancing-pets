@@ -248,7 +248,7 @@ partial class Buddy : Form
 
     Point hoverPointer = Cursor.Position;
 
-    bool Hover(Point mouse, double t)
+    bool Hover(Point mouse, double t, MouseButtons pressed = MouseButtons.None)
     {
         bool moved = mouse != hoverPointer;
         hoverPointer = mouse;
@@ -260,7 +260,7 @@ partial class Buddy : Form
         }
         if (ContextMenuStrip.Visible)
         {
-            CheckMenu(mouse, t, Control.MouseButtons);
+            CheckMenu(mouse, t, pressed);
             return true;
         }
         if (held)
@@ -272,7 +272,7 @@ partial class Buddy : Form
         {
             if (over || panel.Bounds.Contains(mouse))
                 leaveAt = t + .55;
-            else if (t > leaveAt || Control.MouseButtons != MouseButtons.None)
+            else if (t > leaveAt || pressed != MouseButtons.None)
                 panel.Hide();
         }
         else if (visited || returning || drifting || encounter.Active)
@@ -650,7 +650,7 @@ partial class Buddy : Form
             DragTo(mouse);
         Rectangle area = Screen.FromPoint(new Point((int)x, (int)y - 2)).WorkingArea;
         double floor = area.Bottom;
-        bool hovering = Hover(mouse, t);
+        bool hovering = Hover(mouse, t, Control.MouseButtons);
         if (markingUntil > 0 && t >= markingUntil)
         {
             markingUntil = 0;

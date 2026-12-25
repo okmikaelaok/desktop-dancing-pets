@@ -86,6 +86,10 @@ partial class Buddy
         Hover(away, opened + 9.5);
         if (panel.Visible)
             throw new Exception("Brief hover left settings open");
+        ShowSettings();
+        Hover(away, opened + 10, MouseButtons.Left);
+        if (panel.Visible)
+            throw new Exception("Outside click did not dismiss settings");
     }
 
     void CheckVisits()
