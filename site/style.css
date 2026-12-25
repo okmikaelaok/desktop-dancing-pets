@@ -88,11 +88,16 @@ header {
   font-weight: bold;
   padding: 4px 5px;
 }
+#paint > header > span,
+#restore:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
 .rammy-icon {
-  width: 1.4em;
-  height: 1.4em;
+  width: 1em;
+  height: 1em;
   vertical-align: middle;
-  margin-right: 0.25em;
 }
 header button {
   color: black;
