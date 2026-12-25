@@ -53,7 +53,7 @@ a { color: navy }
 </style>
 <main>
 <header>Privacy.txt - Notepad</header>
-<nav><a href="../index.html">← Back to the demo</a></nav>
+<nav><a href="../">← Back to the demo</a></nav>
 <article>$policy</article>
 </main>
 </html>
