@@ -3,7 +3,8 @@
   <h1>Desktop Dancing Pets</h1>
   <p><strong>v0.12.0</strong> · In Development</p>
   <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
-  <p><a href="#installation-steps">Install</a> | <a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#build--test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
+  <p><strong><a href="#installation-steps">Get started on Windows</a></strong> · <a href="https://github.com/okmikaelaok/desktop-dancing-pets/releases">GitHub Releases</a></p>
+  <p><a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#build-and-test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
   <a href="docs/images/v0.12.0/cover.png"><img src="docs/images/v0.12.0/cover.png" width="900" alt="Sunny dances on a pond while a ChatGPT pet waits outside a bakery on a hand-drawn Windows desktop."></a>
   <p><em>Sunny spotted a rival outside the bakery. Drag Sunny over to the ChatGPT pet for a dance-off.</em></p>
 </div>
@@ -18,9 +19,9 @@
 
 ## Gallery
 
-**Dancing Pet Menu Settings**
+**Pet settings**
 
-Hover your pet to open the menu. Choose a pet, size and dock position.
+Hover over your pet to open the menu. Choose a companion, size and dock position. Select **ⓘ** beside **X** to see the app version, creator and license.
 
 <a href="docs/images/v0.12.0/menu.png"><img src="docs/images/v0.12.0/menu.png" width="316" alt="Pet settings with six companions, three sizes, docking controls and five behavior switches"></a>
 
@@ -44,13 +45,23 @@ From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.
 
 ## Installation Steps
 
-1. On 64-bit Windows, [open the repository](https://github.com/okmikaelaok/desktop-dancing-pets), choose **Code → Download ZIP** and extract it. You can also use a local Git clone.
-2. Open PowerShell in the extracted project folder that contains `src` and `scripts`.
-3. Run `.\scripts\build.ps1`. The script uses the 64-bit .NET Framework 4.x C# compiler included with supported Windows installations.
-4. Run `.\bin\desktop-dancing-pets.exe`. On first launch, look above the taskbar on the monitor with your pointer.
-5. Hover over your pet, choose a companion and enable **React to playback**. Play a song to see your first dance.
+The portable ZIP runs on **64-bit Windows** without an installer or PowerShell.
 
-**Finding your pet again.** Double-click the notification area icon to call your pet back and release it from its dock. Right-click the pet or tray icon for **Choose pet and settings**, **Come here** or **Quit Desktop Dancing Pets**. Settings opened from the tray stay open until you visit them or click elsewhere.
+**No download yet?** If [GitHub Releases](https://github.com/okmikaelaok/desktop-dancing-pets/releases) is empty, the first portable ZIP hasn't been published yet. You can wait for the release or [build from source](#build-from-source). The **Code → Download ZIP** option contains the source files and requires a build.
+
+1. On the [Releases page](https://github.com/okmikaelaok/desktop-dancing-pets/releases), open **Assets** under the latest release. Download the file named like `Desktop-Dancing-Pets-v0.12.0.zip`. The version number may differ.
+2. Open your **Downloads** folder or the folder where you saved the ZIP. Right-click the ZIP and choose **Extract All**.
+3. Open the extracted folder and double-click **Desktop Dancing Pets.exe**. Windows may hide the `.exe` ending.
+4. On first launch, look just above the taskbar on the screen with your pointer. Hover over your pet, pick a companion and turn on **React to playback**.
+5. Play a song on YouTube or Spotify. Mute and unmute your computer to watch your pet stop and start dancing. If the dancing continues, check that **Dance all the time** is off.
+
+> **Windows warning**
+>
+> This build is unsigned. If Windows shows an unknown publisher warning, check that you downloaded the ZIP from this project's GitHub Releases page. If you're unsure where it came from, don't run it.
+
+**Lost your pet?** Look for its icon near the clock. You may need to click the up arrow to see it. Double-click the icon to undock your pet and bring it back near the bottom-right corner of the screen with your pointer.
+
+**Ready to quit?** Right-click the pet or its icon near the clock and choose **Quit Desktop Dancing Pets**. The same menu also offers **Choose pet and settings** and **Come here**.
 
 The app remembers your pet, size, behavior settings and docked monitor in `%LOCALAPPDATA%\desktop-dancing-pets\preferences.txt`.
 
@@ -79,23 +90,39 @@ Once the app detects the overlay, live tracking takes priority over saved deskto
 | [`tests/`](tests/) | Checks for pet poses, movement, visits, menus and preferences |
 | [`assets/`](assets/) | Rammy’s portrait |
 | [`docs/`](docs/) | [Concept and future ideas](docs/concept-idea.md) and [current screenshots](docs/images/) |
-| [`scripts/`](scripts/) | PowerShell commands for building, formatting and testing |
-| `bin/` | Local executable |
-| `artifacts/` | Local test reports and rendered previews |
+| [`scripts/`](scripts/) | PowerShell scripts for building, packaging, formatting and testing |
+| `bin/` | Development build (`desktop-dancing-pets.exe`) |
+| `artifacts/portable/` | Portable build (`Desktop Dancing Pets.exe`) |
+| `artifacts/` | Portable Windows ZIP, local test reports and rendered previews |
 | `.tools/` | Local formatting tools |
 
-## Build & Test
+## Build and Test
 
-Run these commands in PowerShell from the project root. Quit the running app before replacing the executable in `bin/`.
+### Build from source
+
+Clone the repository or extract **Code → Download ZIP**. Open PowerShell in the folder containing `src` and `scripts`. The build uses the 64-bit .NET Framework 4.x C# compiler on Windows. Quit the running development copy before rebuilding it.
 
 ```powershell
 .\scripts\build.ps1
 .\scripts\test.ps1
+.\bin\desktop-dancing-pets.exe
 ```
 
 The tests build a separate executable and run it with `/test`. Look in `artifacts/test-results/` for the report and pet previews. The tests simulate playback and pointer movement. Live audio readings depend on what’s playing.
 
-**Format C#** with the .NET 10 runtime installed. The first run downloads a pinned copy of CSharpier and verifies its checksum. Use `-Check` alone to check formatting without editing files.
+### Build the portable ZIP
+
+From the project root, run the following command in PowerShell.
+
+```powershell
+.\scripts\build.ps1 -Portable
+```
+
+The script builds `artifacts/portable/Desktop Dancing Pets.exe` and reads its version to name the ZIP. For v0.12.0, the result is `artifacts/Desktop-Dancing-Pets-v0.12.0.zip`. Open the ZIP to find the executable, `LICENSE` and `THIRD_PARTY_NOTICES.md` together at the top level. The development copy in `bin/` stays untouched.
+
+### Format C#
+
+Install the .NET 10 runtime first. The first run downloads a pinned copy of CSharpier and verifies its checksum. Use `-Check` alone to check formatting without editing files.
 
 ```powershell
 .\scripts\format.ps1
