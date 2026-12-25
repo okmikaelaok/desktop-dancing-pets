@@ -88,6 +88,12 @@ header {
   font-weight: bold;
   padding: 4px 5px;
 }
+.rammy-icon {
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: middle;
+  margin-right: 0.25em;
+}
 header button {
   color: black;
   padding: 0;

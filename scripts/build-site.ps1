@@ -39,6 +39,7 @@ try {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | Desktop Dancing Pets</title>
+<link rel="icon" type="image/svg+xml" href="../rammy-icon.svg">
 <style>
 body { margin: 0; background: #008584; color: #14142a; font: 16px/1.6 Consolas, monospace }
 main { max-width: 76ch; margin: 4vh auto; background: silver; border: 3px outset white; padding: 4px; box-shadow: 5px 5px #003d4480 }
