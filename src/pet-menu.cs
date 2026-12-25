@@ -191,6 +191,7 @@ class PetMenu : Form
             "https://github.com/okmikaelaok/desktop-dancing-pets"
         );
         AddLink(about, "GNU GPLv3 license", 288, "https://www.gnu.org/licenses/gpl-3.0.html");
+        AddLink(about, "Privacy policy", 336, "https://desktopdancingpets.com/privacy/");
         var back = Add("Back to settings", 0, about.Height - 40, 288, 40);
         back.Name = "Back";
         about.Controls.Add(back);

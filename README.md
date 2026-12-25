@@ -1,13 +1,13 @@
 <div align="center">
   <img src="assets/rammy.png" width="132" alt="Rammy, a purple robot wearing headphones">
   <h1>Desktop Dancing Pets</h1>
-  <p><strong>v1.0.0</strong> · Stable Release</p>
+  <p><strong>v1.1.0</strong> · Stable Release</p>
   <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
   <p>
     <a href="https://desktopdancingpets.com/"><img src="assets/play-demo.svg" alt="Play the live demo at desktopdancingpets.com" height="56"></a>
     <a href="https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest"><img src="assets/download-windows.svg" alt="Download for Windows" height="56"></a>
   </p>
-  <p><a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#installation-steps">Install</a> | <a href="#build-and-test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
+  <p><a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#installation-steps">Install</a> | <a href="#build-and-test">Build &amp; Test</a> | <a href="LICENSE">License</a> | <a href="https://desktopdancingpets.com/privacy/">Privacy</a></p>
   <a href="https://www.youtube.com/watch?v=ysPPUYkbYHo"><img src="docs/images/v0.12.0/cover-playbtn.png" width="900" alt="Watch the Desktop Dancing Pets demo on YouTube"></a>
   <p><em>Sunny spotted a rival outside the bakery. Drag Sunny over to the ChatGPT pet for a dance-off.</em></p>
 </div>
@@ -52,7 +52,7 @@ From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.
 
 **Dance to your own music.** The desktop app runs on **64-bit Windows** without an installer or PowerShell.
 
-1. Open the [latest release](https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest). Under **Assets**, download the ZIP named like `Desktop-Dancing-Pets-v1.0.0.zip`. The version number may differ. The **Source code** archives are for developers.
+1. Open the [latest release](https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest). Under **Assets**, download the ZIP named like `Desktop-Dancing-Pets-v1.1.0.zip`. The version number may differ. The **Source code** archives are for developers.
 2. Open your **Downloads** folder or the folder where you saved the ZIP. Right-click the ZIP and choose **Extract All**.
 3. Open the extracted folder and double-click **Desktop Dancing Pets.exe**. Windows may hide the `.exe` ending.
 4. On first launch, look just above the taskbar on the screen with your pointer. Hover over your pet, pick a companion and turn on **React to playback**.
@@ -122,7 +122,11 @@ From the project root, run the following command in PowerShell.
 .\scripts\build.ps1 -Portable
 ```
 
-The script builds `artifacts/portable/Desktop Dancing Pets.exe` and reads its version to name the ZIP. For v1.0.0, the result is `artifacts/Desktop-Dancing-Pets-v1.0.0.zip`. Open the ZIP to find the executable, a short `README.txt` guide, `LICENSE` and `THIRD_PARTY_NOTICES.md` together at the top level. The development copy in `bin/` stays untouched.
+The script builds `artifacts/portable/Desktop Dancing Pets.exe` and reads its version to name the ZIP. For v1.1.0, the result is `artifacts/Desktop-Dancing-Pets-v1.1.0.zip`. Open the ZIP to find the executable, a short `README.txt` guide, `LICENSE.txt`, `PRIVACY.txt` and `THIRD_PARTY_NOTICES.txt` together at the top level. The development copy in `bin/` stays untouched.
+
+### Preview the website
+
+Run `.\scripts\build-site.ps1` in PowerShell 7 and serve `artifacts/pages/` as the website root. The build generates the [privacy page](https://desktopdancingpets.com/privacy/) from [PRIVACY.md](PRIVACY.md).
 
 ### Format C#
 

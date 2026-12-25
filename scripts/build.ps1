@@ -14,7 +14,16 @@ try {
     $exe = Get-Item -LiteralPath "$output/$name"
     $version = $exe.VersionInfo.ProductVersion
     $zip = "artifacts/Desktop-Dancing-Pets-v$version.zip"
-    $files = @($exe.FullName, 'docs/README.txt', 'LICENSE', 'THIRD_PARTY_NOTICES.md')
+    Copy-Item -LiteralPath 'LICENSE' -Destination "$output/LICENSE.txt" -Force
+    $notices = Get-Content -LiteralPath 'THIRD_PARTY_NOTICES.md' -Raw -Encoding UTF8
+    $notices = $notices -replace '(?m)^#{1,6} +', '' -replace '`', ''
+    $notices = $notices -replace '\]\(scripts/', '](https://github.com/okmikaelaok/desktop-dancing-pets/blob/main/scripts/'
+    $notices = $notices -replace '\[([^\]]+)\]\(([^)]+)\)', '$1 ($2)'
+    Set-Content -LiteralPath "$output/THIRD_PARTY_NOTICES.txt" -Value $notices -Encoding UTF8 -NoNewline
+    $privacy = Get-Content -LiteralPath 'PRIVACY.md' -Raw -Encoding UTF8
+    $privacy = $privacy -replace '(?m)^#{1,6} +|\*\*|`', '' -replace '\[([^\]]+)\]\(([^)]+)\)', '$1 ($2)'
+    Set-Content -LiteralPath "$output/PRIVACY.txt" -Value $privacy -Encoding UTF8 -NoNewline
+    $files = @($exe.FullName, 'docs/README.txt', "$output/LICENSE.txt", "$output/PRIVACY.txt", "$output/THIRD_PARTY_NOTICES.txt")
     Compress-Archive -LiteralPath $files -DestinationPath $zip -Force
     Get-Item -LiteralPath $zip
   }
