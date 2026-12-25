@@ -7,8 +7,7 @@ on:
       - "PRIVACY.md"
       - "scripts/build-site.ps1"
       - ".github/workflows/pages.yml"
-  release:
-    types: [published, edited, released, unpublished, deleted]
+      - "scripts/verify-download.ps1"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +32,9 @@ jobs:
         run: |
           $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { throw 'Could not load the latest release' }
+          if (!($release.assets | Where-Object { $_.name -ceq 'Desktop-Dancing-Pets.zip' -and $_.state -eq 'uploaded' })) {
+            throw 'Upload Desktop-Dancing-Pets.zip before deploying'
+          }
           ./scripts/build-site.ps1 -Release $release
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -42,11 +44,20 @@ jobs:
     needs: upload
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/deploy-pages@v5
         id: deployment
+      - name: Verify the public download
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/verify-download.ps1

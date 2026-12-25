@@ -12,19 +12,6 @@ try {
       throw 'Expected a published stable vX.Y.Z release'
     }
     $label = "Stable release · $tag"
-    $base = 'https://github.com/okmikaelaok/desktop-dancing-pets/releases'
-    $zip = "Desktop-Dancing-Pets-$tag.zip"
-    $url = "$base/download/$tag/$zip"
-    $asset = $Release.assets | Where-Object {
-      $_.state -eq 'uploaded' -and $_.name -ceq $zip -and $_.browser_download_url -ceq $url
-    }
-    if ($asset) {
-      $page = Get-Content "$output/index.html" -Raw
-      $page = $page.Replace("$base/latest", $url).Replace('Download ZIP</a>', "Download ZIP ($tag)</a>")
-      Set-Content "$output/index.html" $page -NoNewline
-    } else {
-      Write-Warning "Missing $zip. Linking to the GitHub release page instead."
-    }
   }
   @"
 <svg xmlns="http://www.w3.org/2000/svg" width="246" height="32" role="img" aria-label="$label">

@@ -26,7 +26,7 @@ If you explicitly run the developer tests with `/test`, they also write local te
 
 The demo plays a built-in tune. It does not listen to your device audio or microphone. Drawings and pet positions stay in the page and reset when you reload it. The demo does not upload them or use analytics or advertising scripts.
 
-- **Hosting and downloads.** GitHub Pages serves the website. [GitHub logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). GitHub also handles release downloads and repository visits under the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Hosting and downloads.** GitHub Pages serves the website. [GitHub logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Opening the download dialog checks the latest version through GitHub’s public API. GitHub also handles release downloads and repository visits under the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - **Video.** Opening **Video** loads a YouTube player in privacy-enhanced mode from `youtube-nocookie.com`. This connects your browser to YouTube even before you press play. Google can receive your IP address, browser details and information about your interaction with the player. You can use the demo without opening **Video**. See [Google’s Privacy Policy](https://policies.google.com/privacy).
 - **Other links.** Opening a link from the app or website takes you to the selected service, which processes your request under its own privacy policy.
 

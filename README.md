@@ -52,7 +52,7 @@ From left to right, meet Rammy, Cheddar, Mochi, Clover, Sunny and Biscuit.
 
 **Dance to your own music.** The desktop app runs on **64-bit Windows** without an installer or PowerShell. The badge above shows the latest published release. The source on `main` may include changes that aren't in the download yet.
 
-1. Open the [latest release](https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest). Under **Assets**, download the file that starts with `Desktop-Dancing-Pets-v` and ends in `.zip`. The **Source code** archives are for developers.
+1. Open the [latest release](https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest). Under **Assets**, download `Desktop-Dancing-Pets.zip` (older releases include the version in the filename). The **Source code** archives are for developers.
 2. Open your **Downloads** folder or the folder where you saved the ZIP. Right-click the ZIP and choose **Extract All**.
 3. Open the extracted folder and double-click **Desktop Dancing Pets.exe**. Windows may hide the `.exe` ending.
 4. On first launch, look just above the taskbar on the screen with your pointer. Hover over your pet, pick a companion and turn on **React to playback**.
@@ -137,7 +137,9 @@ $release = gh api repos/okmikaelaok/desktop-dancing-pets/releases/latest | Conve
 
 ### Release links
 
-GitHub Pages builds the README badge and demo download link from the latest published stable release on GitHub. Upload the versioned Windows ZIP before publishing the release. If the ZIP is missing, the button opens the release page. After adding a missing asset, rerun **Deploy Desktop Dancing Pets** from the Actions tab. Local previews use the release page unless you supply release metadata.
+The website uses GitHub’s permanent latest download link. Opening the download dialog checks GitHub for the current version. If that check fails, the button still works without a version label.
+
+After pushing an approved annotated tag, run **Publish Windows release** from `main` in GitHub Actions with the tag as input. The workflow tests the tagged build, checks its version and publishes the portable ZIP as `Desktop-Dancing-Pets.zip`. It triggers **Deploy Desktop Dancing Pets** from `main` to refresh the badge and verify the live download against GitHub’s SHA-256 digest. For a manual release, upload the same filename before publishing and run the deployment from `main`.
 
 ### Format C#
 

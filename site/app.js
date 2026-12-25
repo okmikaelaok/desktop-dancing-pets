@@ -282,6 +282,43 @@ $("#dance").onclick = () => {
   $("#dance").textContent = playing ? "Ⅱ Pause music" : "▶ Play music";
 };
 const dialog = $("dialog");
+async function updateDownloadLabel(link) {
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/okmikaelaok/desktop-dancing-pets/releases/latest",
+      {
+        cache: "no-store",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(5000),
+      },
+    );
+    if (!response.ok) return;
+    const release = await response.json();
+    if (
+      release.draft ||
+      release.prerelease ||
+      !/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(release.tag_name)
+    )
+      return;
+    if (
+      release.assets.some(
+        (asset) =>
+          asset.name === "Desktop-Dancing-Pets.zip" &&
+          asset.state === "uploaded",
+      )
+    ) {
+      link.textContent = "Download ZIP (" + release.tag_name + ")";
+    } else {
+      link.href =
+        "https://github.com/okmikaelaok/desktop-dancing-pets/releases/latest";
+      link.textContent = "Open downloads";
+    }
+  } catch {
+    link.textContent = "Download ZIP";
+  }
+}
+
 function show(content, title = "Desktop Dancing Pets") {
   $("#dialog-title").textContent = title;
   $("article").replaceChildren(content);
@@ -294,7 +331,7 @@ $("#download").onclick = (event) => {
   const content = $("#download-content").content.cloneNode(true);
   const link = content.querySelector(".download-actions a");
   link.href = event.currentTarget.href;
-  if (link.pathname.endsWith("/latest")) link.textContent = "Open downloads";
+  updateDownloadLabel(link);
   link.onclick = content.querySelector("button").onclick = () => dialog.close();
   show(content, "Download for Windows");
 };
