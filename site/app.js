@@ -305,10 +305,6 @@ $("#extension").onclick = () =>
   show(
     "A browser extension is planned for people who want dancing pets without Windows. For now, you can play with all six pets right here.",
   );
-$("#help").onclick = () =>
-  show(
-    "Click Play music to start the demo. All six pets will dance! Select the arrow to drag a pet or click it to give it some love. Pick a tool and color to draw, or erase part of the scenery. Undo reverses your last stroke. Reset clears your drawings. Neither moves or erases your pets :D",
-  );
 $("#family").onclick = () => {
   show("Pick a pet to say hello!");
   $("article").append(document.createElement("br"));
