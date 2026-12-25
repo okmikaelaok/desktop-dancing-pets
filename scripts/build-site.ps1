@@ -1,9 +1,37 @@
+param([pscustomobject]$Release)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
   $output = 'artifacts/pages'
   New-Item -ItemType Directory -Force "$output/privacy" | Out-Null
   Copy-Item -Path 'site/*' -Destination $output -Recurse -Force
+  $label = 'View releases'
+  if ($Release) {
+    $tag = $Release.tag_name
+    if ($Release.draft -or $Release.prerelease -or $tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') {
+      throw 'Expected a published stable vX.Y.Z release'
+    }
+    $label = "Stable release · $tag"
+    $base = 'https://github.com/okmikaelaok/desktop-dancing-pets/releases'
+    $zip = "Desktop-Dancing-Pets-$tag.zip"
+    $url = "$base/download/$tag/$zip"
+    $asset = $Release.assets | Where-Object {
+      $_.state -eq 'uploaded' -and $_.name -ceq $zip -and $_.browser_download_url -ceq $url
+    }
+    if ($asset) {
+      $page = Get-Content "$output/index.html" -Raw
+      $page = $page.Replace("$base/latest", $url).Replace('Download ZIP</a>', "Download ZIP ($tag)</a>")
+      Set-Content "$output/index.html" $page -NoNewline
+    } else {
+      Write-Warning "Missing $zip. Linking to the GitHub release page instead."
+    }
+  }
+  @"
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="32" role="img" aria-label="$label">
+  <rect x="1" y="1" width="244" height="30" rx="15" fill="#8af1de" stroke="#191638" stroke-width="2"/>
+  <text x="123" y="21" text-anchor="middle" fill="#191638" font-family="Arial,sans-serif" font-size="15" font-weight="bold">$label</text>
+</svg>
+"@ | Set-Content "$output/release.svg" -Encoding utf8
   $policy = (ConvertFrom-Markdown -Path 'PRIVACY.md').Html
   @"
 <!doctype html>

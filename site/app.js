@@ -294,6 +294,7 @@ $("#download").onclick = (event) => {
   const content = $("#download-content").content.cloneNode(true);
   const link = content.querySelector(".download-actions a");
   link.href = event.currentTarget.href;
+  if (link.pathname.endsWith("/latest")) link.textContent = "Open downloads";
   link.onclick = content.querySelector("button").onclick = () => dialog.close();
   show(content, "Download for Windows");
 };
