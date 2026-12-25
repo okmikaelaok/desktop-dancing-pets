@@ -4,8 +4,8 @@
   <p><strong>v0.12.0</strong> · In Development</p>
   <p>Pick a Windows desktop pet that dances to your music, wanders along the taskbar and visits your cursor.</p>
   <p><strong><a href="#installation-steps">Get started on Windows</a></strong> · <a href="https://github.com/okmikaelaok/desktop-dancing-pets/releases">GitHub Releases</a></p>
-  <p><a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#build-and-test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
-  <a href="docs/images/v0.12.0/cover.png"><img src="docs/images/v0.12.0/cover.png" width="900" alt="Sunny dances on a pond while a ChatGPT pet waits outside a bakery on a hand-drawn Windows desktop."></a>
+  <p><a href="#features">Features</a> | <a href="#gallery">Gallery</a> | <a href="#installation-steps">Install</a> | <a href="#build-and-test">Build &amp; Test</a> | <a href="LICENSE">License</a></p>
+  <a href="https://www.youtube.com/watch?v=ysPPUYkbYHo"><img src="docs/images/v0.12.0/cover-playbtn.png" width="900" alt="Watch the Desktop Dancing Pets demo on YouTube"></a>
   <p><em>Sunny spotted a rival outside the bakery. Drag Sunny over to the ChatGPT pet for a dance-off.</em></p>
 </div>
 
