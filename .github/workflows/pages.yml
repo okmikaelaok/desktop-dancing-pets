@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "PRIVACY.md"
+      - "scripts/build-site.ps1"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -21,9 +23,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Build privacy page
+        shell: pwsh
+        run: ./scripts/build-site.ps1
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: artifacts/pages
 
   deploy:
     needs: upload

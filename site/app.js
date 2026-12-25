@@ -287,6 +287,16 @@ function show(content, title = "Desktop Dancing Pets") {
   $("article").replaceChildren(content);
   dialog.showModal();
 }
+$("#privacy").onclick = () =>
+  show($("#privacy-content").content.cloneNode(true), "Privacy Policy");
+$("#download").onclick = (event) => {
+  event.preventDefault();
+  const content = $("#download-content").content.cloneNode(true);
+  const link = content.querySelector(".download-actions a");
+  link.href = event.currentTarget.href;
+  link.onclick = content.querySelector("button").onclick = () => dialog.close();
+  show(content, "Download for Windows");
+};
 $("#video").onclick = () => {
   if (playing) $("#dance").click();
   show(

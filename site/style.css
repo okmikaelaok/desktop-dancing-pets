@@ -16,7 +16,7 @@ body {
 main,
 dialog,
 button,
-.youtube-button,
+.action-link,
 #download {
   background: #c5c5c5;
   border: 2px solid;
@@ -258,7 +258,7 @@ footer > button {
   background: #ffdf53;
 }
 #download:hover,
-.youtube-button:hover {
+.action-link:hover {
   background: #ddd;
 }
 #dance:hover {
@@ -297,12 +297,12 @@ article:has(iframe) {
   padding: 8px;
   text-align: center;
 }
-.youtube-button {
+.action-link {
   display: inline-block;
   padding: 5px 16px;
   font-weight: bold;
 }
-.youtube-button:active {
+.action-link:active {
   border-style: inset;
 }
 article iframe {
@@ -325,7 +325,7 @@ nav {
 article div + div {
   margin-top: 12px;
 }
-article a:not(.youtube-button) {
+article a:not(.action-link) {
   color: navy;
   text-decoration: underline;
 }
@@ -422,5 +422,35 @@ article button {
   }
   .status {
     font-size: 11px;
+  }
+}
+.status {
+  flex-wrap: wrap;
+}
+#hint {
+  margin-right: auto;
+}
+#privacy {
+  border-left: 2px groove white;
+  color: navy;
+  text-decoration: underline;
+}
+#privacy:hover {
+  color: white;
+}
+.download-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.download-actions a {
+  background: #ffdf53;
+}
+@media (max-width: 600px) {
+  #hint {
+    width: 100%;
+    padding: 5px;
   }
 }

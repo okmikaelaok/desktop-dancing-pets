@@ -187,9 +187,55 @@
       <div class="status">
         <span id="hint">Drag a pet or click for hearts!</span
         ><button id="extension">Browser extension · Planned</button>
+        <button id="privacy" aria-haspopup="dialog">Privacy Policy</button>
       </div>
     </main>
     <button id="restore" hidden>🎨 Open Desktop Dancing Pets</button>
+    <template id="privacy-content">
+      <div>
+        <strong>The Windows app works offline.</strong> No account, ads or
+        analytics. Your settings stay on your computer.
+      </div>
+      <div>
+        Your pet reacts to playback levels. It never uses your microphone or
+        records audio.
+      </div>
+      <div>
+        <strong>Meet ChatGPT pets</strong> checks the ChatGPT overlay locally.
+        Images are never saved or uploaded. This feature is on by default and
+        you can turn it off in settings.
+      </div>
+      <div>
+        <strong>In your browser</strong>, drawings and pet positions stay in
+        this tab. GitHub Pages logs IP addresses for security. Opening Video
+        connects to YouTube before you press play.
+      </div>
+      <div>
+        <a href="privacy/" target="_blank" rel="noopener"
+          >Read the full privacy policy ↗</a
+        >
+      </div>
+    </template>
+    <template id="download-content">
+      <div>
+        <strong>Your privacy matters.</strong> The Windows app works offline
+        without an account, ads or analytics. Your settings stay on your
+        computer.
+      </div>
+      <div>
+        <a href="privacy/" target="_blank" rel="noopener"
+          >Read the privacy policy ↗</a
+        >
+      </div>
+      <div>
+        GitHub hosts the ZIP. Extract it and open
+        <strong>Desktop Dancing Pets.exe</strong> on 64-bit Windows.
+      </div>
+      <div class="download-actions">
+        <a class="action-link">Download ZIP</a>
+        <button type="button">Cancel</button>
+      </div>
+    </template>
     <template id="video-content">
       <iframe
         title="Desktop Dancing Pets demo on YouTube"
@@ -199,7 +245,7 @@
         allowfullscreen
       ></iframe>
       <a
-        class="youtube-button"
+        class="action-link"
         href="https://www.youtube.com/watch?v=ysPPUYkbYHo"
         target="_blank"
         rel="noopener"
